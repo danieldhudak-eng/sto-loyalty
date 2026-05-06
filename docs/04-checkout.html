@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sto Loyalty — Potvrdenie objednávky (mockup)</title>
+<style>
+  :root {
+    --color-brand: #FFD700; --color-brand-dark: #E5C200; --color-brand-mustard: #6B5500; --color-brand-tint: #FFF9DD;
+    --color-ink: #1A1A1A; --color-ink-muted: #5A5A5A; --color-line: #E5E5E5; --color-paper: #FFFFFF; --color-soft: #F7F7F5;
+    --color-success: #1F7A3A; --color-success-bg: #E6F4EA; --color-alert: #DC2626;
+    --color-warn-bg: #FEEDD5; --color-warn-ink: #9A3412; --color-warn-line: #EA580C;
+    --color-info-bg: #E8EFF8; --color-info-ink: #1B4FA0;
+    --radius: 4px; --radius-lg: 8px;
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06); --shadow-lg: 0 12px 28px rgba(0,0,0,0.10);
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--color-ink); background: var(--color-soft); -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; min-height: 100vh; }
+
+  .header { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 1px solid var(--color-line); background: var(--color-paper); }
+  .header-left { display: flex; gap: 36px; align-items: center; }
+  .logo svg { width: 120px; height: auto; display: block; }
+  .nav { display: flex; gap: 32px; }
+  .nav a { color: var(--color-ink); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 0; border-bottom: 3px solid transparent; }
+  .nav a.active { border-bottom-color: var(--color-brand); }
+  .account { display: flex; gap: 14px; align-items: center; }
+  .balance-pill { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; background: var(--color-brand); color: var(--color-ink); border-radius: 999px; font-weight: 700; font-size: 14px; }
+  .balance-pill .num { font-size: 16px; }
+  .balance-pill .lbl { opacity: 0.7; font-weight: 600; font-size: 12px; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-ink-muted); }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--color-soft); display: grid; place-items: center; font-weight: 600; font-size: 12px; }
+
+  .page { max-width: 980px; margin: 0 auto; padding: 32px; }
+  .page-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-ink-muted); text-decoration: none; margin-bottom: 16px; }
+  .page-back:hover { color: var(--color-ink); }
+  .page-title { font-family: var(--font-display); font-size: 32px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .page-lede { color: var(--color-ink-muted); font-size: 15px; margin-bottom: 32px; }
+
+  .checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+  @media (max-width: 800px) { .checkout-grid { grid-template-columns: 1fr; } }
+
+  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+  .card + .card { margin-top: 16px; }
+  .card-head { padding: 16px 24px; border-bottom: 1px solid var(--color-line); display: flex; align-items: center; justify-content: space-between; }
+  .card-head h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .card-head .step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: var(--color-ink); color: white; font-weight: 700; font-size: 12px; border-radius: 50%; margin-right: 10px; }
+  .card-head a { font-size: 13px; color: var(--color-ink-muted); text-decoration: none; font-weight: 500; }
+  .card-head a:hover { color: var(--color-ink); }
+  .card-body { padding: 20px 24px; }
+
+  /* PRODUCT SUMMARY */
+  .product-summary { display: grid; grid-template-columns: 100px 1fr auto; gap: 16px; align-items: center; }
+  .product-thumb { aspect-ratio: 1; background: linear-gradient(135deg, #E8EEF5 0%, #D4DEEB 100%); border-radius: var(--radius); display: grid; place-items: center; }
+  .product-thumb svg { width: 70%; height: 70%; }
+  .product-name { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .product-meta { font-size: 13px; color: var(--color-ink-muted); margin-bottom: 8px; }
+  .product-meta strong { color: var(--color-ink); font-weight: 600; }
+  .product-tag { display: inline-block; padding: 3px 8px; background: var(--color-soft); border-radius: 3px; font-size: 11px; font-weight: 600; color: var(--color-ink); }
+  .product-cost { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+  .product-cost::after { content: " b"; font-size: 14px; color: var(--color-ink-muted); font-weight: 600; }
+
+  /* ADDRESS */
+  .address-row { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
+  .address-text { font-size: 14px; line-height: 1.6; }
+  .address-text strong { display: block; margin-bottom: 4px; font-weight: 600; }
+  .address-edit { padding: 8px 14px; background: transparent; border: 1px solid var(--color-line); border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; color: var(--color-ink); }
+  .address-edit:hover { border-color: var(--color-ink); }
+
+  /* NOTE */
+  .note-area { width: 100%; min-height: 80px; padding: 12px 14px; border: 1px solid var(--color-line); border-radius: var(--radius); font-family: inherit; font-size: 14px; color: var(--color-ink); resize: vertical; }
+  .note-area:focus { outline: none; border-color: var(--color-ink); }
+  .note-hint { font-size: 12px; color: var(--color-ink-muted); margin-top: 6px; }
+
+  /* SUMMARY SIDEBAR */
+  .summary { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: 24px; position: sticky; top: 32px; }
+  .summary h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 14px; }
+  .summary-row.total { padding-top: 16px; border-top: 1px solid var(--color-line); font-size: 16px; }
+  .summary-row .lbl { color: var(--color-ink-muted); }
+  .summary-row .val { font-family: var(--font-display); font-weight: 700; }
+  .summary-row.total .lbl { color: var(--color-ink); font-weight: 600; }
+  .summary-row.total .val { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .summary-row.deduct .val { color: var(--color-alert); }
+
+  .balance-after { margin-top: 16px; padding: 16px; background: var(--color-brand-tint); border-radius: var(--radius); border-left: 3px solid var(--color-brand); }
+  .balance-after .lbl { font-size: 12px; color: var(--color-brand-mustard); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; margin-bottom: 4px; }
+  .balance-after .val { font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
+  .balance-after .val::after { content: " b"; font-size: 14px; color: var(--color-ink-muted); font-weight: 600; }
+
+  .btn-primary-lg { width: 100%; margin-top: 24px; padding: 16px; background: var(--color-brand); color: var(--color-ink); border: none; border-radius: var(--radius); font-weight: 700; font-size: 15px; cursor: pointer; transition: background .15s; font-family: inherit; }
+  .btn-primary-lg:hover { background: var(--color-brand-dark); }
+  .btn-cancel { width: 100%; margin-top: 8px; padding: 12px; background: transparent; color: var(--color-ink-muted); border: none; font-weight: 500; font-size: 13px; cursor: pointer; font-family: inherit; text-decoration: underline; }
+
+  .terms { margin-top: 16px; padding: 12px; background: var(--color-info-bg); color: var(--color-info-ink); border-radius: var(--radius); font-size: 12px; line-height: 1.5; }
+
+  .mockup-note { max-width: 980px; margin: 0 auto 24px; padding: 0 32px; font-size: 12px; color: var(--color-ink-muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <a href="00-index.html" class="logo" aria-label="Sto Slovensko">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286.75 81">
+          <g><path d="M91.195,23.358c-1.713-2.76-4.129-5.029-7.017-6.583c-2.936-1.585-6.203-2.406-9.55-2.406H50.062c-0.051,0-0.104-0.023-0.138-0.06c-0.037-0.031-0.055-0.079-0.055-0.124V1.08H49.66c-2.487,0-4.873,0.963-6.631,2.69c-1.764,1.725-2.752,4.06-2.752,6.502v3.913c0,0.045-0.019,0.093-0.051,0.124c-0.039,0.036-0.09,0.06-0.14,0.06H12.547c-4.029,0-7.851,2.102-9.869,5.522c-1.007,1.707-1.512,3.62-1.512,5.528c0,1.91,0.505,3.819,1.512,5.53c2.019,3.42,5.742,5.525,9.771,5.525l12.968-0.003c0.759,0,1.461,0.401,1.826,1.051c0.177,0.302,0.263,0.646,0.263,0.991c0,0.373-0.101,0.744-0.305,1.075c-0.386,0.597-1.059,0.967-1.784,0.967H1.359l0.051,0.252c1.105,5.109,5.71,8.759,11.039,8.759h12.968c4.029,0,7.753-2.104,9.768-5.523c1.008-1.712,1.516-3.62,1.516-5.529c0-1.908-0.508-3.817-1.516-5.525c-2.014-3.42-5.738-5.525-9.768-5.525H12.449c-0.763,0-1.459-0.401-1.825-1.047c-0.182-0.313-0.268-0.651-0.268-0.996c0-0.369,0.104-0.744,0.31-1.07c0.382-0.606,1.055-0.971,1.779-0.971c0.023,0,0.056,0,0.09,0.004h27.549c0.05,0,0.102,0.019,0.132,0.055c0.044,0.035,0.059,0.079,0.059,0.131v17.78c0,3.395,1.91,6.516,4.962,8.111c1.381,0.721,2.906,1.082,4.421,1.082c1.822,0,3.643-0.52,5.214-1.546c0.11-0.074,0.185-0.197,0.185-0.336v-8.026l-0.336,0.256c-0.543,0.419-1.202,0.641-1.87,0.641c-0.439,0-0.881-0.095-1.294-0.288c-1.033-0.487-1.691-1.51-1.691-2.628V23.567c0-0.052,0.015-0.096,0.055-0.127c0.035-0.04,0.087-0.059,0.138-0.059H58c-1.676,2.716-2.559,5.816-2.559,8.992c0.007,3.177,0.898,6.281,2.579,8.997c1.713,2.756,4.132,5.024,7.021,6.575c2.937,1.586,6.233,2.404,9.588,2.404c3.347,0,6.621-0.826,9.557-2.41c2.89-1.557,5.306-3.828,7.013-6.586c1.68-2.719,2.571-5.796,2.571-8.975C93.769,29.201,92.875,26.073,91.195,23.358 M79.279,40.032c-1.437,0.778-3.019,1.18-4.651,1.18c-1.63,0-3.244-0.401-4.682-1.18c-1.397-0.757-2.574-1.865-3.408-3.224c-0.815-1.318-1.243-2.838-1.247-4.393c0.004-1.554,0.432-3.072,1.247-4.396c0.833-1.353,2.01-2.461,3.408-3.218c1.438-0.78,3.051-1.18,4.682-1.18c1.632,0,3.214,0.399,4.651,1.18c1.395,0.757,2.572,1.865,3.408,3.224c0.814,1.318,1.244,2.837,1.248,4.391c-0.003,1.555-0.433,3.074-1.248,4.396C81.851,38.167,80.674,39.275,79.279,40.032z"/><rect x="111.256" y="14.4" fill="#FFD700" width="173.374" height="35.219"/></g>
+        </svg>
+      </a>
+      <nav class="nav">
+        <a href="02-dashboard.html">Prehľad</a>
+        <a href="01-catalog.html" class="active">Katalóg</a>
+        <a href="05-my-orders.html">Moje objednávky</a>
+        <a href="#">História bodov</a>
+      </nav>
+    </div>
+    <div class="account">
+      <div class="balance-pill"><span class="num">4 820</span><span class="lbl">bodov</span></div>
+      <div class="user-chip"><div class="avatar">SU</div><span>Stavebná firma Ukážka</span></div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <a href="03-bonus-detail.html" class="page-back">← Späť na detail bonusu</a>
+    <h1 class="page-title">Potvrdenie objednávky</h1>
+    <p class="page-lede">Skontrolujte detaily a potvrďte objednávku.</p>
+
+    <div class="checkout-grid">
+
+      <div>
+        <!-- BONUS -->
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="step">1</span>Bonus</h3>
+            <a href="03-bonus-detail.html">Upraviť</a>
+          </div>
+          <div class="card-body">
+            <div class="product-summary">
+              <div class="product-thumb">
+                <svg viewBox="0 0 200 200">
+                  <defs><linearGradient id="pg1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3D5775"/><stop offset="100%" stop-color="#243A52"/></linearGradient></defs>
+                  <path d="M 60 30 L 140 30 L 145 175 L 110 178 L 100 70 L 90 178 L 55 175 Z" fill="url(#pg1)"/>
+                  <rect x="60" y="30" width="80" height="14" fill="rgba(0,0,0,0.2)"/>
+                  <rect x="92" y="35" width="16" height="6" fill="#FFD700" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <div class="product-name">Pracovné nohavice Sto Profi</div>
+                <div class="product-meta">Veľkosť: <strong>L</strong> · Pracovné odevy</div>
+                <span class="product-tag">Fyzické</span>
+              </div>
+              <div class="product-cost">1 500</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="step">2</span>Doručovacia adresa</h3>
+            <a href="#">Upraviť</a>
+          </div>
+          <div class="card-body">
+            <div class="address-row">
+              <div class="address-text">
+                <strong>Stavebná firma Ukážka, s.r.o.</strong>
+                Hlavná 142<br>
+                821 04 Bratislava<br>
+                Slovensko<br>
+                <span style="color: var(--color-ink-muted); font-size: 13px;">Kontakt: Ján Vzorový · +421 905 123 456</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTE -->
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="step">3</span>Poznámka <span style="font-weight: 500; font-size: 13px; color: var(--color-ink-muted); margin-left: 6px;">(nepovinné)</span></h3>
+          </div>
+          <div class="card-body">
+            <textarea class="note-area" placeholder="Napríklad: prosím doručiť do popoludňajších hodín."></textarea>
+            <p class="note-hint">Poznámka bude viditeľná pre administrátora pri schvaľovaní.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="summary">
+        <h3>Súhrn objednávky</h3>
+        <div class="summary-row">
+          <span class="lbl">Aktuálny stav</span>
+          <span class="val">4 820 b</span>
+        </div>
+        <div class="summary-row deduct">
+          <span class="lbl">Cena bonusu</span>
+          <span class="val">−1 500 b</span>
+        </div>
+        <div class="summary-row total">
+          <span class="lbl">Po objednaní</span>
+          <span class="val">3 320</span>
+        </div>
+
+        <div class="balance-after">
+          <div class="lbl">Zostatok po objednaní</div>
+          <div class="val">3 320</div>
+        </div>
+
+        <button class="btn-primary-lg">Potvrdiť a objednať</button>
+        <a href="03-bonus-detail.html" style="display:block; text-align:center; margin-top: 12px; font-size: 13px; color: var(--color-ink-muted); text-decoration: none;">Späť na detail</a>
+
+        <div class="terms">
+          <strong>Schvaľovací proces:</strong> objednávka prejde manuálnym schválením administrátorom (1–3 pracovné dni). Body sa odpočítajú ihneď, pri prípadnom zamietnutí sa vám vrátia s 12-mesačnou platnosťou.
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <p class="mockup-note">Mockup — checkout / potvrdenie objednávky s prepočtom bodov.</p>
+
+</body>
+</html>

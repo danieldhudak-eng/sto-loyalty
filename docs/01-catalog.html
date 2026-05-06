@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sto Loyalty — Katalóg bonusov (mockup)</title>
+<style>
+  :root {
+    /* Brand tokens — extrahované z oficiálneho Sto loga */
+    --color-brand: #FFD700;          /* Sto yellow (z logo SVG) */
+    --color-brand-dark: #E5C200;     /* hover variant */
+    --color-brand-mustard: #6B5500;  /* dark variant pre text na svetlom pozadí */
+    --color-brand-tint: #FFF9DD;     /* soft fill */
+
+    --color-ink: #1A1A1A;
+    --color-ink-muted: #5A5A5A;
+    --color-line: #E5E5E5;
+    --color-paper: #FFFFFF;
+    --color-soft: #F7F7F5;
+
+    --color-success: #1F7A3A;
+    --color-alert: #DC2626;          /* červená pre stock-low badge a urgentné stavy */
+    --color-warn-bg: #FEEDD5;        /* peach/burnt-orange — odlíšené od brand žltej */
+    --color-warn-ink: #9A3412;
+    --color-warn-line: #EA580C;
+
+    --color-digital: #1B4FA0;
+
+    --radius: 4px;
+    --radius-lg: 8px;
+
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 28px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .header-left { display: flex; gap: 36px; align-items: center; }
+
+  .logo { display: block; }
+  .logo svg { width: 120px; height: auto; display: block; }
+
+  .nav { display: flex; gap: 32px; }
+  .nav a {
+    color: var(--color-ink); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    padding: 6px 0;
+    border-bottom: 3px solid transparent;
+    transition: border-color .15s;
+  }
+  .nav a.active { border-bottom-color: var(--color-brand); }
+  .nav a:hover { border-bottom-color: var(--color-brand-dark); }
+
+  .account { display: flex; gap: 14px; align-items: center; }
+  .balance-pill {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    padding: 8px 14px;
+    background: var(--color-brand);
+    color: var(--color-ink);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .balance-pill .num { font-size: 16px; }
+  .balance-pill .lbl { opacity: 0.7; font-weight: 600; font-size: 12px; }
+
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-ink-muted); }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--color-soft); color: var(--color-ink);
+    display: grid; place-items: center;
+    font-weight: 600; font-size: 12px;
+  }
+
+  /* HERO */
+  .hero { padding: 32px 32px 8px; max-width: 1280px; margin: 0 auto; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+  }
+  .hero p.lede { color: var(--color-ink-muted); font-size: 15px; margin: 0; }
+
+  .expiring {
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: var(--color-warn-bg);
+    color: var(--color-warn-ink);
+    border-radius: var(--radius);
+    font-size: 13px;
+    display: flex; align-items: center; gap: 10px;
+    border-left: 3px solid var(--color-warn-line);
+  }
+
+  /* FILTERS */
+  .filters {
+    max-width: 1280px;
+    margin: 28px auto 0;
+    padding: 0 32px;
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .search {
+    flex: 1 1 280px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    transition: border-color .15s;
+  }
+  .search:focus-within { border-color: var(--color-ink); }
+  .search input {
+    border: none; outline: none; flex: 1;
+    font-size: 14px; background: transparent;
+    color: var(--color-ink);
+    font-family: inherit;
+  }
+
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    background: var(--color-soft); color: var(--color-ink);
+    border: 1px solid transparent;
+    cursor: pointer; user-select: none;
+    transition: all .15s;
+  }
+  .chip:hover { background: #EFEFEC; }
+  .chip.active { background: var(--color-ink); color: white; }
+  .chip.afford {
+    background: var(--color-brand-tint);
+    color: var(--color-brand-mustard);
+    border-color: rgba(255,215,0,0.4);
+  }
+  .chip.afford.active {
+    background: var(--color-brand);
+    color: var(--color-ink);
+    border-color: var(--color-brand-dark);
+  }
+
+  .sort {
+    padding: 9px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    font-size: 13px; color: var(--color-ink); cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* GRID */
+  .grid {
+    max-width: 1280px;
+    margin: 28px auto 80px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; padding: 0 16px; }
+    .header { padding: 16px; }
+    .header-left .nav { display: none; }
+    .hero { padding: 24px 16px 0; }
+    .hero h1 { font-size: 24px; }
+    .filters { padding: 0 16px; }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: #D0D0D0;
+  }
+
+  .card-hero {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .tag-cat {
+    position: absolute; top: 14px; left: 14px;
+    padding: 5px 10px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(4px);
+    font-size: 11px; font-weight: 600;
+    color: var(--color-ink);
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .tag-kind {
+    position: absolute; top: 14px; right: 14px;
+    padding: 5px 9px;
+    background: var(--color-ink);
+    color: white;
+    font-size: 11px; font-weight: 600;
+    border-radius: 4px; letter-spacing: 0.02em;
+  }
+  .tag-kind.digital { background: var(--color-digital); }
+  .tag-stock {
+    position: absolute; bottom: 14px; right: 14px;
+    padding: 4px 9px;
+    background: var(--color-alert);
+    color: white;
+    font-size: 11px; font-weight: 600;
+    border-radius: 4px;
+  }
+
+  .ill { width: 70%; height: 70%; }
+  .hero-bg-1 { background: linear-gradient(135deg, #ECECE9 0%, #D4D4D0 100%); } /* helmet — neutral gray to make yellow pop */
+  .hero-bg-2 { background: linear-gradient(135deg, #E8EEF5 0%, #D4DEEB 100%); } /* pants — denim blue */
+  .hero-bg-3 { background: linear-gradient(135deg, #F1F1EE 0%, #DEDEDA 100%); } /* leatherman — light gray */
+  .hero-bg-4 { background: linear-gradient(135deg, #EAF0F7 0%, #C8D7E8 100%); } /* BIM — architectural blue */
+  .hero-bg-5 { background: linear-gradient(135deg, #FFF8DC 0%, #FCE598 100%); } /* course — soft brand yellow */
+  .hero-bg-6 { background: linear-gradient(135deg, #F5EFE2 0%, #E8DFC2 100%); } /* thermos — warm cream */
+
+  .card-body {
+    padding: 22px 22px 22px;
+    display: flex; flex-direction: column;
+    flex: 1;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--color-ink-muted);
+    line-height: 1.55;
+    margin-bottom: 18px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+  }
+  .price { display: flex; align-items: baseline; gap: 4px; position: relative; }
+  .price .num {
+    font-family: var(--font-display);
+    font-size: 30px; font-weight: 800;
+    color: var(--color-ink);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    position: relative;
+  }
+  /* small yellow accent under the price number to keep brand presence */
+  .price .num::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -3px;
+    width: 100%; height: 4px;
+    background: var(--color-brand);
+    border-radius: 2px;
+    z-index: -1;
+    opacity: 0.7;
+  }
+  .price .unit {
+    font-size: 13px; font-weight: 600;
+    color: var(--color-ink-muted);
+  }
+  .order-btn {
+    padding: 10px 20px;
+    background: var(--color-brand);
+    color: var(--color-ink);
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 700; font-size: 13px;
+    cursor: pointer;
+    transition: background .15s;
+    font-family: inherit;
+    letter-spacing: 0.005em;
+  }
+  .order-btn:hover { background: var(--color-brand-dark); }
+
+  /* MOCKUP NOTE */
+  .mockup-note {
+    max-width: 1280px;
+    margin: 0 auto 24px;
+    padding: 0 32px;
+    font-size: 12px;
+    color: var(--color-ink-muted);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <a href="#" class="logo" aria-label="Sto Slovensko — domovská stránka">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286.75 81">
+          <g>
+            <path d="M91.195,23.358c-1.713-2.76-4.129-5.029-7.017-6.583c-2.936-1.585-6.203-2.406-9.55-2.406H50.062c-0.051,0-0.104-0.023-0.138-0.06c-0.037-0.031-0.055-0.079-0.055-0.124V1.08H49.66c-2.487,0-4.873,0.963-6.631,2.69c-1.764,1.725-2.752,4.06-2.752,6.502v3.913c0,0.045-0.019,0.093-0.051,0.124c-0.039,0.036-0.09,0.06-0.14,0.06H12.547c-4.029,0-7.851,2.102-9.869,5.522c-1.007,1.707-1.512,3.62-1.512,5.528c0,1.91,0.505,3.819,1.512,5.53c2.019,3.42,5.742,5.525,9.771,5.525l12.968-0.003c0.759,0,1.461,0.401,1.826,1.051c0.177,0.302,0.263,0.646,0.263,0.991c0,0.373-0.101,0.744-0.305,1.075c-0.386,0.597-1.059,0.967-1.784,0.967H1.359l0.051,0.252c1.105,5.109,5.71,8.759,11.039,8.759h12.968c4.029,0,7.753-2.104,9.768-5.523c1.008-1.712,1.516-3.62,1.516-5.529c0-1.908-0.508-3.817-1.516-5.525c-2.014-3.42-5.738-5.525-9.768-5.525H12.449c-0.763,0-1.459-0.401-1.825-1.047c-0.182-0.313-0.268-0.651-0.268-0.996c0-0.369,0.104-0.744,0.31-1.07c0.382-0.606,1.055-0.971,1.779-0.971c0.023,0,0.056,0,0.09,0.004h27.549c0.05,0,0.102,0.019,0.132,0.055c0.044,0.035,0.059,0.079,0.059,0.131v17.78c0,3.395,1.91,6.516,4.962,8.111c1.381,0.721,2.906,1.082,4.421,1.082c1.822,0,3.643-0.52,5.214-1.546c0.11-0.074,0.185-0.197,0.185-0.336v-8.026l-0.336,0.256c-0.543,0.419-1.202,0.641-1.87,0.641c-0.439,0-0.881-0.095-1.294-0.288c-1.033-0.487-1.691-1.51-1.691-2.628V23.567c0-0.052,0.015-0.096,0.055-0.127c0.035-0.04,0.087-0.059,0.138-0.059H58c-1.676,2.716-2.559,5.816-2.559,8.992c0.007,3.177,0.898,6.281,2.579,8.997c1.713,2.756,4.132,5.024,7.021,6.575c2.937,1.586,6.233,2.404,9.588,2.404c3.347,0,6.621-0.826,9.557-2.41c2.89-1.557,5.306-3.828,7.013-6.586c1.68-2.719,2.571-5.796,2.571-8.975C93.769,29.201,92.875,26.073,91.195,23.358 M79.279,40.032c-1.437,0.778-3.019,1.18-4.651,1.18c-1.63,0-3.244-0.401-4.682-1.18c-1.397-0.757-2.574-1.865-3.408-3.224c-0.815-1.318-1.243-2.838-1.247-4.393c0.004-1.554,0.432-3.072,1.247-4.396c0.833-1.353,2.01-2.461,3.408-3.218c1.438-0.78,3.051-1.18,4.682-1.18c1.632,0,3.214,0.399,4.651,1.18c1.395,0.757,2.572,1.865,3.408,3.224c0.814,1.318,1.244,2.837,1.248,4.391c-0.003,1.555-0.433,3.074-1.248,4.396C81.851,38.167,80.674,39.275,79.279,40.032z"/>
+            <rect x="111.256" y="14.4" fill="#FFD700" width="173.374" height="35.219"/>
+          </g>
+          <g>
+            <path fill="#1D1D1B" d="M111.154,74.462c0.775,0.478,1.616,0.644,2.54,0.644c1.253,0,2.243-0.545,2.243-1.996c0-1.153-0.874-1.698-1.897-2.227l-0.891-0.479c-1.056-0.578-1.897-1.254-1.897-2.705c0-1.996,1.765-2.854,3.546-2.854c0.775,0,1.452,0.114,2.128,0.396l-0.148,1.171c-0.594-0.33-1.287-0.479-1.963-0.479c-1.155,0-2.227,0.396-2.227,1.715c0,0.908,0.66,1.42,1.534,1.881l0.891,0.479c1.237,0.66,2.276,1.336,2.276,3.02c0,2.062-1.699,3.166-3.579,3.166c-0.94,0-1.864-0.131-2.705-0.512L111.154,74.462z"/>
+            <path fill="#1D1D1B" d="M123.065,75.945c-0.413,0.182-0.891,0.248-1.336,0.248c-1.683,0-1.897-1.221-1.897-2.721v-4.734h-1.551v-0.94h1.551V65.95l1.188-0.412v2.26h1.864v0.94h-1.864v5.047c0,0.727,0.198,1.369,1.056,1.369c0.33,0,0.61-0.082,0.924-0.215L123.065,75.945z"/>
+            <path fill="#1D1D1B" d="M129.269,76.012l-0.049-1.318c-0.479,1.056-1.518,1.5-2.557,1.5c-1.468,0-2.688-0.774-2.688-2.44c0-2.11,1.847-2.737,4.255-2.737h0.924V70.62c0-1.254-0.479-2.029-1.848-2.029c-0.841,0-1.616,0.229-2.326,0.692l-0.099-1.072c0.709-0.347,1.699-0.577,2.474-0.577c2.062,0,2.985,1.007,2.985,3.068v3.563c0,0.609,0.017,1.172,0.099,1.748h-1.17V76.012z M128.543,71.889c-1.534,0-3.332,0.166-3.332,1.814c0,1.105,0.775,1.518,1.583,1.518c1.749,0,2.359-1.32,2.359-2.838v-0.494H128.543z"/>
+            <path fill="#1D1D1B" d="M134.483,76.012l-2.754-8.214h1.303l2.194,7.159l2.21-7.159h1.253l-2.788,8.214H134.483z"/>
+            <path fill="#1D1D1B" d="M144.713,76.012l-0.05-1.318c-0.479,1.056-1.518,1.5-2.557,1.5c-1.468,0-2.688-0.774-2.688-2.44c0-2.11,1.847-2.737,4.256-2.737h0.924V70.62c0-1.254-0.479-2.029-1.848-2.029c-0.841,0-1.616,0.229-2.326,0.692l-0.099-1.072c0.709-0.347,1.699-0.577,2.474-0.577c2.063,0,2.986,1.007,2.986,3.068v3.563c0,0.609,0.016,1.172,0.099,1.748h-1.171V76.012z M143.986,71.889c-1.534,0-3.333,0.166-3.333,1.814c0,1.105,0.775,1.518,1.583,1.518c1.748,0,2.359-1.32,2.359-2.838v-0.494H143.986z"/>
+            <path fill="#1D1D1B" d="M152.055,75.945c-0.412,0.182-0.891,0.248-1.336,0.248c-1.682,0-1.896-1.221-1.896-2.721v-4.734h-1.552v-0.94h1.552V65.95l1.188-0.412v2.26h1.862v0.94h-1.862v5.047c0,0.727,0.196,1.369,1.055,1.369c0.33,0,0.61-0.082,0.925-0.215L152.055,75.945z M151.032,66.824l0.347-2.705h1.236l-0.709,2.705H151.032z"/>
+            <path fill="#1D1D1B" d="M157.369,76.012v-0.973l4.635-6.285h-4.453v-0.956h5.807v0.974l-4.637,6.285h4.67v0.955H157.369z"/>
+            <path fill="#1D1D1B" d="M164.58,71.872c0-2.358,1.4-4.239,3.843-4.239c2.573,0,3.843,1.814,3.843,4.239c0,2.375-1.303,4.321-3.843,4.321c-0.644,0-1.204-0.115-1.683-0.33C165.305,75.171,164.58,73.67,164.58,71.872z M168.423,75.188c1.798,0,2.558-1.731,2.558-3.314c0-1.648-0.711-3.232-2.558-3.232c-1.813,0-2.557,1.649-2.557,3.232c0,0.792,0.181,1.616,0.594,2.26C166.872,74.742,167.516,75.188,168.423,75.188z"/>
+            <path fill="#1D1D1B" d="M179.691,76.012l-0.101-1.369c-0.526,1.058-1.435,1.551-2.571,1.551c-2.441,0-3.35-2.209-3.35-4.32c0-2.178,0.923-4.239,3.382-4.239c1.039,0,2.062,0.577,2.474,1.552v-5.064h1.205v9.287c0,0.906,0.033,1.748,0.082,2.605h-1.121V76.012z M177.25,75.171c1.748,0,2.309-1.847,2.309-3.282c0-1.435-0.608-3.231-2.324-3.231c-1.864,0-2.276,1.715-2.276,3.231c0,0.742,0.115,1.566,0.462,2.211C175.766,74.709,176.326,75.171,177.25,75.171z"/>
+            <path fill="#1D1D1B" d="M183.125,79.575v-9.022c0-0.974-0.033-1.83-0.082-2.755h1.139l0.064,1.435c0.445-0.973,1.518-1.6,2.607-1.6c2.506,0,3.33,2.063,3.33,4.239c0,2.11-0.906,4.321-3.349,4.321c-1.071,0-2.094-0.545-2.507-1.519v4.899L183.125,79.575L183.125,79.575z M186.605,75.171c1.83,0,2.275-1.798,2.275-3.299c0-1.519-0.413-3.216-2.275-3.216c-1.715,0-2.326,1.764-2.326,3.216c0,0.726,0.147,1.534,0.494,2.194C185.154,74.709,185.73,75.171,186.605,75.171z"/>
+            <path fill="#1D1D1B" d="M191.59,71.872c0-2.358,1.402-4.239,3.844-4.239c2.572,0,3.844,1.814,3.844,4.239c0,2.375-1.305,4.321-3.844,4.321c-0.645,0-1.205-0.115-1.684-0.33C192.314,75.171,191.59,73.67,191.59,71.872z M195.434,75.188c1.797,0,2.558-1.731,2.558-3.314c0-1.648-0.71-3.232-2.558-3.232c-1.813,0-2.557,1.649-2.557,3.232c0,0.792,0.182,1.616,0.594,2.26C193.883,74.742,194.525,75.188,195.434,75.188z"/>
+            <path fill="#1D1D1B" d="M202.908,76.012l-2.756-8.214h1.304l2.194,7.159l2.209-7.159h1.254l-2.787,8.214H202.908z"/>
+            <path fill="#1D1D1B" d="M209.211,72.055c0,1.582,0.842,3.166,2.902,3.166c0.793,0,1.65-0.229,2.261-0.627l0.05,1.072c-0.709,0.346-1.533,0.527-2.311,0.527c-2.836,0-4.156-1.863-4.156-4.321c0-2.095,1.205-4.239,3.662-4.239c2.557,0,3.283,2.045,3.283,4.223v0.199H209.211z M213.73,71.162c-0.082-1.121-0.494-2.572-2.096-2.572c-1.566,0-2.375,1.402-2.425,2.572H213.73z"/>
+            <path fill="#1D1D1B" d="M222.113,76.012l-0.1-1.369c-0.527,1.058-1.437,1.551-2.574,1.551c-2.439,0-3.349-2.209-3.349-4.32c0-2.178,0.925-4.239,3.382-4.239c1.039,0,2.063,0.577,2.475,1.552v-5.064h1.205v9.287c0,0.906,0.033,1.748,0.082,2.605h-1.121V76.012z M219.672,75.171c1.748,0,2.309-1.847,2.309-3.282c0-1.435-0.608-3.231-2.326-3.231c-1.862,0-2.274,1.715-2.274,3.231c0,0.742,0.115,1.566,0.461,2.211C218.188,74.709,218.748,75.171,219.672,75.171z"/>
+            <path fill="#1D1D1B" d="M225.547,76.012v-6.283c0-0.645-0.018-1.287-0.083-1.931h1.104l0.051,1.419c0.576-1.057,1.467-1.584,2.654-1.584c2.111,0,2.756,1.387,2.756,3.283v5.096h-1.188v-4.865c0-1.303-0.265-2.489-1.848-2.489c-1.716,0-2.244,1.483-2.244,2.936v4.421h-1.202V76.012z"/>
+            <path fill="#1D1D1B" d="M235.165,72.055c0,1.582,0.841,3.166,2.903,3.166c0.791,0,1.648-0.229,2.26-0.627l0.049,1.072c-0.709,0.346-1.533,0.527-2.309,0.527c-2.838,0-4.156-1.863-4.156-4.321c0-2.095,1.203-4.239,3.66-4.239c2.559,0,3.283,2.045,3.283,4.223v0.199H235.165z M239.686,71.162c-0.082-1.121-0.496-2.572-2.096-2.572c-1.566,0-2.375,1.402-2.425,2.572H239.686z"/>
+            <path fill="#1D1D1B" d="M242.871,76.012v-1.468h1.418v1.468H242.871z"/>
+          </g>
+        </svg>
+      </a>
+      <nav class="nav">
+        <a href="#" class="active">Katalóg</a>
+        <a href="#">Moje objednávky</a>
+        <a href="#">História bodov</a>
+      </nav>
+    </div>
+    <div class="account">
+      <div class="balance-pill">
+        <span class="num">4 820</span>
+        <span class="lbl">bodov</span>
+      </div>
+      <div class="user-chip">
+        <div class="avatar">SU</div>
+        <span>Stavebná firma Ukážka</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Vitajte späť, Stavebná firma Ukážka.</h1>
+    <p class="lede">Máte k dispozícii 4 820 bodov. Najnovší prípis: 1 240 bodov za marec 2026.</p>
+    <div class="expiring">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span><strong>320 bodov</strong> vám expiruje o 28 dní (25. mája 2026). Stihnite si vybrať bonus.</span>
+    </div>
+  </section>
+
+  <div class="filters">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A5A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input placeholder="Hľadať bonus…" />
+    </div>
+    <div class="chip-row">
+      <span class="chip active">Všetko</span>
+      <span class="chip">Pracovné odevy</span>
+      <span class="chip">Ochrana</span>
+      <span class="chip">Náradie</span>
+      <span class="chip">Digitálne</span>
+      <span class="chip afford active">Môžem si dovoliť</span>
+    </div>
+    <select class="sort">
+      <option>Zoradiť: Najnovšie</option>
+      <option>Cena: od najnižšej</option>
+      <option>Cena: od najvyššej</option>
+    </select>
+  </div>
+
+  <main class="grid">
+
+    <!-- CARD 1: Helmet — yellow safety helmet -->
+    <article class="card">
+      <div class="card-hero hero-bg-1">
+        <span class="tag-cat">Ochrana a OOPP</span>
+        <span class="tag-kind">Fyzické</span>
+        <svg class="ill" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="hg1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFE34A"/>
+              <stop offset="100%" stop-color="#D9B400"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="155" rx="72" ry="10" fill="rgba(0,0,0,0.08)"/>
+          <path d="M 30 130 Q 30 60 100 55 Q 170 60 170 130 Z" fill="url(#hg1)"/>
+          <rect x="22" y="125" width="156" height="14" rx="3" fill="#1A1A1A"/>
+          <path d="M 95 60 L 100 55 L 105 60 L 105 100 L 95 100 Z" fill="rgba(0,0,0,0.18)"/>
+          <text x="100" y="115" font-family="ui-sans-serif" font-size="14" font-weight="800" fill="#1A1A1A" text-anchor="middle" letter-spacing="-0.5">Sto</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Ochranná prilba Sto</h3>
+        <p class="card-desc">Bezpečnostná pracovná prilba s tlačeným logom Sto, certifikovaná podľa EN 397. Vnútorné nastavenie 53–63 cm.</p>
+        <div class="card-foot">
+          <div class="price"><span class="num">800</span><span class="unit">b</span></div>
+          <button class="order-btn">Objednať</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 2: Work pants -->
+    <article class="card">
+      <div class="card-hero hero-bg-2">
+        <span class="tag-cat">Pracovné odevy</span>
+        <span class="tag-kind">Fyzické</span>
+        <svg class="ill" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="pg1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3D5775"/>
+              <stop offset="100%" stop-color="#243A52"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="180" rx="60" ry="6" fill="rgba(0,0,0,0.08)"/>
+          <path d="M 60 30 L 140 30 L 145 175 L 110 178 L 100 70 L 90 178 L 55 175 Z" fill="url(#pg1)"/>
+          <rect x="60" y="30" width="80" height="14" fill="rgba(0,0,0,0.2)"/>
+          <rect x="68" y="58" width="22" height="28" fill="rgba(255,255,255,0.08)" rx="2"/>
+          <rect x="110" y="58" width="22" height="28" fill="rgba(255,255,255,0.08)" rx="2"/>
+          <rect x="64" y="100" width="14" height="20" fill="rgba(255,255,255,0.12)" rx="2"/>
+          <rect x="122" y="100" width="14" height="20" fill="rgba(255,255,255,0.12)" rx="2"/>
+          <rect x="92" y="35" width="16" height="6" fill="#FFD700" rx="1"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Pracovné nohavice Sto Profi</h3>
+        <p class="card-desc">Odolné monterky z Cordury 65/35 s vystuženými kolenami a logom Sto. Reflexné prvky, vrecká na meter a kladivo.</p>
+        <div class="card-foot">
+          <div class="price"><span class="num">1 500</span><span class="unit">b</span></div>
+          <button class="order-btn">Objednať</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 3: Leatherman -->
+    <article class="card">
+      <div class="card-hero hero-bg-3">
+        <span class="tag-cat">Náradie</span>
+        <span class="tag-kind">Fyzické</span>
+        <span class="tag-stock">Posledných 8 ks</span>
+        <svg class="ill" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="mg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9C9C9C"/>
+              <stop offset="50%" stop-color="#5A5A5A"/>
+              <stop offset="100%" stop-color="#2E2E2E"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="170" rx="56" ry="6" fill="rgba(0,0,0,0.1)"/>
+          <rect x="55" y="40" width="90" height="120" rx="6" fill="url(#mg1)"/>
+          <rect x="60" y="46" width="80" height="2" fill="rgba(255,255,255,0.3)"/>
+          <rect x="60" y="50" width="80" height="100" fill="rgba(0,0,0,0.15)" rx="2"/>
+          <line x1="64" y1="62" x2="136" y2="62" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <line x1="64" y1="72" x2="136" y2="72" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <line x1="64" y1="82" x2="136" y2="82" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <text x="100" y="120" font-family="ui-sans-serif" font-size="11" font-weight="700" fill="rgba(255,215,0,0.95)" text-anchor="middle" letter-spacing="0.1em">Sto</text>
+          <rect x="58" y="155" width="84" height="3" fill="rgba(0,0,0,0.4)"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Multifunkčný nôž Leatherman</h3>
+        <p class="card-desc">Originálny Leatherman Wave+ s 18 funkciami a laserovým gravírom Sto. Doživotná záruka, kožené puzdro v cene.</p>
+        <div class="card-foot">
+          <div class="price"><span class="num">3 500</span><span class="unit">b</span></div>
+          <button class="order-btn">Objednať</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 4: BIM library -->
+    <article class="card">
+      <div class="card-hero hero-bg-4">
+        <span class="tag-cat">Nástroje a šablóny</span>
+        <span class="tag-kind digital">Digitálne</span>
+        <svg class="ill" viewBox="0 0 200 200">
+          <defs>
+            <pattern id="bimgrid" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+              <path d="M 14 0 L 0 0 0 14" fill="none" stroke="rgba(27,79,160,0.2)" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect x="20" y="20" width="160" height="160" fill="url(#bimgrid)"/>
+          <g stroke="#1B4FA0" stroke-width="2" fill="none" stroke-linejoin="round">
+            <path d="M 60 130 L 100 110 L 140 130 L 140 160 L 100 180 L 60 160 Z"/>
+            <path d="M 60 130 L 60 100 L 100 80 L 100 110"/>
+            <path d="M 100 80 L 140 100 L 140 130"/>
+            <path d="M 60 100 L 100 80 M 100 110 L 140 100"/>
+            <line x1="100" y1="180" x2="100" y2="110"/>
+            <line x1="100" y1="80" x2="100" y2="50"/>
+            <path d="M 80 60 L 100 50 L 120 60 L 120 80 L 100 90 L 80 80 Z" fill="rgba(27,79,160,0.1)"/>
+          </g>
+          <text x="100" y="38" font-family="ui-monospace" font-size="9" fill="#1B4FA0" text-anchor="middle" letter-spacing="0.15em">REVIT · ARCHICAD</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">BIM knižnica pre Revit a ArchiCAD</h3>
+        <p class="card-desc">Kompletné BIM rodiny pre StoTherm, StoVentec, StoCleyer a podlahové systémy. 4K textúry, parametre pre tepelné výpočty.</p>
+        <div class="card-foot">
+          <div class="price"><span class="num">3 000</span><span class="unit">b</span></div>
+          <button class="order-btn">Objednať</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 5: Online course -->
+    <article class="card">
+      <div class="card-hero hero-bg-5">
+        <span class="tag-cat">Vzdelávanie</span>
+        <span class="tag-kind digital">Digitálne</span>
+        <svg class="ill" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="cg1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#FAF1C8"/>
+            </linearGradient>
+          </defs>
+          <rect x="30" y="50" width="140" height="90" rx="6" fill="url(#cg1)" stroke="#1A1A1A" stroke-width="1.5"/>
+          <rect x="30" y="50" width="140" height="20" rx="6" fill="#1A1A1A"/>
+          <rect x="30" y="64" width="140" height="6" fill="#1A1A1A"/>
+          <circle cx="42" cy="60" r="3" fill="#FFD700" opacity="0.9"/>
+          <circle cx="52" cy="60" r="3" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="62" cy="60" r="3" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="100" cy="105" r="22" fill="#FFD700" stroke="#1A1A1A" stroke-width="2"/>
+          <path d="M 95 95 L 95 115 L 112 105 Z" fill="#1A1A1A"/>
+          <rect x="50" y="155" width="100" height="6" rx="3" fill="rgba(0,0,0,0.1)"/>
+          <rect x="50" y="155" width="65" height="6" rx="3" fill="#1A1A1A"/>
+          <text x="100" y="180" font-family="ui-sans-serif" font-size="9" fill="#5A5A5A" text-anchor="middle" letter-spacing="0.05em">6 HODÍN · CERTIFIKÁT</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Aplikácia ETICS v chladnom počasí</h3>
+        <p class="card-desc">Online kurz so SK lektorom o predĺžení sezóny o 70 dní s produktmi Cold &amp; Wet. Certifikát s platnosťou 24 mesiacov.</p>
+        <div class="card-foot">
+          <div class="price"><span class="num">2 500</span><span class="unit">b</span></div>
+          <button class="order-btn">Objednať</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 6: Thermos -->
+    <article class="card">
+      <div class="card-hero hero-bg-6">
+        <span class="tag-cat">Kancelária a darčeky</span>
+        <span class="tag-kind">Fyzické</span>
+        <svg class="ill" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="tg1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7A7A7A"/>
+              <stop offset="40%" stop-color="#C0C0C0"/>
+              <stop offset="60%" stop-color="#E0E0E0"/>
+              <stop offset="100%" stop-color="#7A7A7A"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="180" rx="32" ry="5" fill="rgba(0,0,0,0.15)"/>
+          <rect x="78" y="20" width="44" height="22" rx="3" fill="#1A1A1A"/>
+          <rect x="80" y="38" width="40" height="6" fill="#0A0A0A"/>
+          <rect x="74" y="44" width="52" height="130" rx="6" fill="url(#tg1)"/>
+          <rect x="74" y="44" width="52" height="6" fill="rgba(0,0,0,0.2)"/>
+          <rect x="74" y="168" width="52" height="6" fill="rgba(0,0,0,0.2)"/>
+          <!-- Sto brand mark on the bottle: black "Sto" + small yellow rectangle, like the actual logo -->
+          <rect x="84" y="90" width="32" height="38" rx="2" fill="rgba(255,255,255,0.5)"/>
+          <text x="92" y="115" font-family="ui-sans-serif" font-size="14" font-weight="800" fill="#1A1A1A" text-anchor="start" letter-spacing="-0.04em">Sto</text>
+          <rect x="106" y="103" width="8" height="14" fill="#FFD700"/>
+          <rect x="80" y="50" width="3" height="120" fill="rgba(255,255,255,0.6)" rx="1.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Termofľaša Sto 750 ml</h3>
+        <p class="card-desc">Nerezová termofľaša s vákuovou izoláciou — udrží teplo 12 hodín, chlad 24 hodín. BPA-free, nerez 18/8.</p>
+        <div class="card-foot">
+          <div class="price"><span class="num">450</span><span class="unit">b</span></div>
+          <button class="order-btn">Objednať</button>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <p class="mockup-note">
+    Mockup. Brand žltá (#FFD700) extrahovaná zo Sto Slovensko loga. SVG ilustrácie produktov sú dočasné — v produkcii nahradené reálnou produktovou fotografiou.
+  </p>
+
+</body>
+</html>

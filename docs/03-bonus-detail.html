@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sto Loyalty — Pracovné nohavice Sto Profi (mockup)</title>
+<style>
+  :root {
+    --color-brand: #FFD700; --color-brand-dark: #E5C200; --color-brand-mustard: #6B5500; --color-brand-tint: #FFF9DD;
+    --color-ink: #1A1A1A; --color-ink-muted: #5A5A5A; --color-line: #E5E5E5; --color-paper: #FFFFFF; --color-soft: #F7F7F5;
+    --color-success: #1F7A3A; --color-success-bg: #E6F4EA; --color-alert: #DC2626; --color-alert-bg: #FEE2E2;
+    --color-warn-bg: #FEEDD5; --color-warn-ink: #9A3412; --color-warn-line: #EA580C;
+    --color-info-bg: #E8EFF8; --color-info-ink: #1B4FA0; --color-digital: #1B4FA0;
+    --radius: 4px; --radius-lg: 8px;
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06); --shadow-lg: 0 12px 28px rgba(0,0,0,0.10);
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--color-ink); background: var(--color-paper); -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+
+  .header { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 1px solid var(--color-line); background: var(--color-paper); position: sticky; top: 0; z-index: 10; }
+  .header-left { display: flex; gap: 36px; align-items: center; }
+  .logo svg { width: 120px; height: auto; display: block; }
+  .nav { display: flex; gap: 32px; }
+  .nav a { color: var(--color-ink); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 0; border-bottom: 3px solid transparent; transition: border-color .15s; }
+  .nav a.active { border-bottom-color: var(--color-brand); }
+  .nav a:hover { border-bottom-color: var(--color-brand-dark); }
+  .account { display: flex; gap: 14px; align-items: center; }
+  .balance-pill { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; background: var(--color-brand); color: var(--color-ink); border-radius: 999px; font-weight: 700; font-size: 14px; }
+  .balance-pill .num { font-size: 16px; }
+  .balance-pill .lbl { opacity: 0.7; font-weight: 600; font-size: 12px; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-ink-muted); }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--color-soft); color: var(--color-ink); display: grid; place-items: center; font-weight: 600; font-size: 12px; }
+
+  .page { max-width: 1280px; margin: 0 auto; padding: 24px 32px 64px; }
+
+  /* BREADCRUMBS */
+  .breadcrumb { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--color-ink-muted); margin-bottom: 24px; }
+  .breadcrumb a { color: var(--color-ink-muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--color-ink); }
+  .breadcrumb .sep { opacity: 0.5; }
+  .breadcrumb .current { color: var(--color-ink); font-weight: 500; }
+
+  /* MAIN GRID */
+  .product { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  @media (max-width: 900px) { .product { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* GALLERY */
+  .gallery { }
+  .gallery-main { aspect-ratio: 4/3; background: linear-gradient(135deg, #E8EEF5 0%, #D4DEEB 100%); border-radius: var(--radius-lg); display: grid; place-items: center; overflow: hidden; position: relative; }
+  .gallery-main svg { width: 70%; height: 70%; }
+  .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .thumb { aspect-ratio: 1; border-radius: var(--radius); display: grid; place-items: center; cursor: pointer; border: 2px solid transparent; transition: border-color .15s; }
+  .thumb svg { width: 60%; height: 60%; }
+  .thumb.active { border-color: var(--color-ink); }
+  .thumb:hover { border-color: #BBB; }
+
+  /* PRODUCT INFO */
+  .product-info { }
+  .tag-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tag.cat { background: var(--color-soft); color: var(--color-ink); }
+  .tag.kind { background: var(--color-ink); color: white; }
+
+  .product-title { font-family: var(--font-display); font-size: 36px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 12px; }
+
+  .price-block { display: flex; align-items: baseline; gap: 12px; padding: 20px 24px; background: var(--color-brand-tint); border-radius: var(--radius-lg); margin-bottom: 24px; border-left: 4px solid var(--color-brand); }
+  .price-num { font-family: var(--font-display); font-size: 44px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+  .price-unit { font-size: 16px; font-weight: 600; color: var(--color-ink-muted); }
+  .price-meta { margin-left: auto; font-size: 13px; color: var(--color-ink-muted); }
+  .price-meta strong { color: var(--color-success); display: block; font-size: 14px; }
+
+  .product-desc { font-size: 15px; line-height: 1.6; color: var(--color-ink); margin-bottom: 24px; }
+
+  /* SIZE SELECTOR */
+  .size-block { margin-bottom: 24px; }
+  .size-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .size-label a { color: var(--color-ink-muted); text-decoration: none; font-weight: 500; font-size: 12px; }
+  .size-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .size-btn { padding: 12px 8px; background: var(--color-paper); border: 1.5px solid var(--color-line); border-radius: var(--radius); font-weight: 600; font-size: 14px; cursor: pointer; transition: all .15s; font-family: inherit; color: var(--color-ink); position: relative; }
+  .size-btn:hover { border-color: var(--color-ink); }
+  .size-btn.selected { border-color: var(--color-ink); background: var(--color-ink); color: white; }
+  .size-btn.out { color: #BBB; cursor: not-allowed; text-decoration: line-through; }
+  .size-btn.out:hover { border-color: var(--color-line); }
+
+  /* CTA */
+  .cta-row { display: flex; gap: 12px; }
+  .btn-primary-lg { flex: 1; padding: 16px 32px; background: var(--color-brand); color: var(--color-ink); border: none; border-radius: var(--radius); font-weight: 700; font-size: 15px; cursor: pointer; transition: background .15s; font-family: inherit; text-decoration: none; text-align: center; display: inline-block; }
+  .btn-primary-lg:hover { background: var(--color-brand-dark); }
+  .btn-icon { padding: 16px; background: transparent; border: 1.5px solid var(--color-line); border-radius: var(--radius); cursor: pointer; transition: border-color .15s; }
+  .btn-icon:hover { border-color: var(--color-ink); }
+
+  /* INFO BLOCKS */
+  .info-blocks { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .info-blocks { grid-template-columns: 1fr; } }
+  .info-block { padding: 16px; background: var(--color-soft); border-radius: var(--radius); }
+  .info-block strong { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .info-block p { font-size: 12px; color: var(--color-ink-muted); line-height: 1.4; }
+
+  /* DETAILS SECTION */
+  .details-section { max-width: 800px; margin: 64px auto 0; }
+  .details-section h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 16px; }
+  .details-section .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; }
+  .spec-row { display: contents; }
+  .spec-row > div { padding: 14px 20px; border-bottom: 1px solid var(--color-line); font-size: 14px; }
+  .spec-row > div:nth-child(odd) { background: var(--color-soft); color: var(--color-ink-muted); font-weight: 500; }
+  .specs > div:nth-last-child(-n+2) { border-bottom: none; }
+
+  /* SIMILAR */
+  .similar { margin-top: 64px; }
+  .similar h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 20px; }
+  .similar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .similar-grid { grid-template-columns: repeat(2, 1fr); } }
+  .similar-card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; text-decoration: none; color: inherit; }
+  .similar-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .similar-hero { aspect-ratio: 4/3; display: grid; place-items: center; }
+  .similar-hero svg { width: 60%; height: 60%; }
+  .similar-body { padding: 12px 14px; }
+  .similar-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+  .similar-cost { font-family: var(--font-display); font-weight: 800; font-size: 16px; }
+  .similar-cost::after { content: " b"; font-size: 11px; color: var(--color-ink-muted); font-weight: 600; }
+
+  .mockup-note { max-width: 1280px; margin: 0 auto 24px; padding: 0 32px; font-size: 12px; color: var(--color-ink-muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <a href="00-index.html" class="logo" aria-label="Sto Slovensko">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286.75 81">
+          <g><path d="M91.195,23.358c-1.713-2.76-4.129-5.029-7.017-6.583c-2.936-1.585-6.203-2.406-9.55-2.406H50.062c-0.051,0-0.104-0.023-0.138-0.06c-0.037-0.031-0.055-0.079-0.055-0.124V1.08H49.66c-2.487,0-4.873,0.963-6.631,2.69c-1.764,1.725-2.752,4.06-2.752,6.502v3.913c0,0.045-0.019,0.093-0.051,0.124c-0.039,0.036-0.09,0.06-0.14,0.06H12.547c-4.029,0-7.851,2.102-9.869,5.522c-1.007,1.707-1.512,3.62-1.512,5.528c0,1.91,0.505,3.819,1.512,5.53c2.019,3.42,5.742,5.525,9.771,5.525l12.968-0.003c0.759,0,1.461,0.401,1.826,1.051c0.177,0.302,0.263,0.646,0.263,0.991c0,0.373-0.101,0.744-0.305,1.075c-0.386,0.597-1.059,0.967-1.784,0.967H1.359l0.051,0.252c1.105,5.109,5.71,8.759,11.039,8.759h12.968c4.029,0,7.753-2.104,9.768-5.523c1.008-1.712,1.516-3.62,1.516-5.529c0-1.908-0.508-3.817-1.516-5.525c-2.014-3.42-5.738-5.525-9.768-5.525H12.449c-0.763,0-1.459-0.401-1.825-1.047c-0.182-0.313-0.268-0.651-0.268-0.996c0-0.369,0.104-0.744,0.31-1.07c0.382-0.606,1.055-0.971,1.779-0.971c0.023,0,0.056,0,0.09,0.004h27.549c0.05,0,0.102,0.019,0.132,0.055c0.044,0.035,0.059,0.079,0.059,0.131v17.78c0,3.395,1.91,6.516,4.962,8.111c1.381,0.721,2.906,1.082,4.421,1.082c1.822,0,3.643-0.52,5.214-1.546c0.11-0.074,0.185-0.197,0.185-0.336v-8.026l-0.336,0.256c-0.543,0.419-1.202,0.641-1.87,0.641c-0.439,0-0.881-0.095-1.294-0.288c-1.033-0.487-1.691-1.51-1.691-2.628V23.567c0-0.052,0.015-0.096,0.055-0.127c0.035-0.04,0.087-0.059,0.138-0.059H58c-1.676,2.716-2.559,5.816-2.559,8.992c0.007,3.177,0.898,6.281,2.579,8.997c1.713,2.756,4.132,5.024,7.021,6.575c2.937,1.586,6.233,2.404,9.588,2.404c3.347,0,6.621-0.826,9.557-2.41c2.89-1.557,5.306-3.828,7.013-6.586c1.68-2.719,2.571-5.796,2.571-8.975C93.769,29.201,92.875,26.073,91.195,23.358 M79.279,40.032c-1.437,0.778-3.019,1.18-4.651,1.18c-1.63,0-3.244-0.401-4.682-1.18c-1.397-0.757-2.574-1.865-3.408-3.224c-0.815-1.318-1.243-2.838-1.247-4.393c0.004-1.554,0.432-3.072,1.247-4.396c0.833-1.353,2.01-2.461,3.408-3.218c1.438-0.78,3.051-1.18,4.682-1.18c1.632,0,3.214,0.399,4.651,1.18c1.395,0.757,2.572,1.865,3.408,3.224c0.814,1.318,1.244,2.837,1.248,4.391c-0.003,1.555-0.433,3.074-1.248,4.396C81.851,38.167,80.674,39.275,79.279,40.032z"/><rect x="111.256" y="14.4" fill="#FFD700" width="173.374" height="35.219"/></g>
+        </svg>
+      </a>
+      <nav class="nav">
+        <a href="02-dashboard.html">Prehľad</a>
+        <a href="01-catalog.html" class="active">Katalóg</a>
+        <a href="05-my-orders.html">Moje objednávky</a>
+        <a href="#">História bodov</a>
+      </nav>
+    </div>
+    <div class="account">
+      <div class="balance-pill"><span class="num">4 820</span><span class="lbl">bodov</span></div>
+      <div class="user-chip"><div class="avatar">SU</div><span>Stavebná firma Ukážka</span></div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <nav class="breadcrumb">
+      <a href="01-catalog.html">Katalóg</a>
+      <span class="sep">›</span>
+      <a href="01-catalog.html">Pracovné odevy</a>
+      <span class="sep">›</span>
+      <span class="current">Pracovné nohavice Sto Profi</span>
+    </nav>
+
+    <section class="product">
+
+      <div class="gallery">
+        <div class="gallery-main">
+          <svg viewBox="0 0 200 200">
+            <defs><linearGradient id="pg1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3D5775"/><stop offset="100%" stop-color="#243A52"/></linearGradient></defs>
+            <ellipse cx="100" cy="180" rx="60" ry="6" fill="rgba(0,0,0,0.08)"/>
+            <path d="M 60 30 L 140 30 L 145 175 L 110 178 L 100 70 L 90 178 L 55 175 Z" fill="url(#pg1)"/>
+            <rect x="60" y="30" width="80" height="14" fill="rgba(0,0,0,0.2)"/>
+            <rect x="68" y="58" width="22" height="28" fill="rgba(255,255,255,0.08)" rx="2"/>
+            <rect x="110" y="58" width="22" height="28" fill="rgba(255,255,255,0.08)" rx="2"/>
+            <rect x="64" y="100" width="14" height="20" fill="rgba(255,255,255,0.12)" rx="2"/>
+            <rect x="122" y="100" width="14" height="20" fill="rgba(255,255,255,0.12)" rx="2"/>
+            <rect x="92" y="35" width="16" height="6" fill="#FFD700" rx="1"/>
+          </svg>
+        </div>
+        <div class="gallery-thumbs">
+          <div class="thumb active" style="background:linear-gradient(135deg,#E8EEF5 0%,#D4DEEB 100%);"><svg viewBox="0 0 200 200"><path d="M 60 30 L 140 30 L 145 175 L 110 178 L 100 70 L 90 178 L 55 175 Z" fill="#3D5775"/></svg></div>
+          <div class="thumb" style="background:linear-gradient(135deg,#F5F1E8 0%,#E8DEC6 100%);"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="40" fill="#5A5A5A"/><rect x="60" y="100" width="80" height="60" fill="#5A5A5A"/></svg></div>
+          <div class="thumb" style="background:linear-gradient(135deg,#EEEAE2 0%,#D8D0BC 100%);"><svg viewBox="0 0 200 200"><rect x="40" y="60" width="120" height="80" fill="#3D5775" rx="4"/><rect x="60" y="80" width="80" height="40" fill="rgba(255,255,255,0.1)"/></svg></div>
+          <div class="thumb" style="background:linear-gradient(135deg,#E5E5E0 0%,#C5C5C0 100%);"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="50" fill="#FFD700" stroke="#1A1A1A" stroke-width="3"/><text x="100" y="115" font-family="ui-sans-serif" font-size="36" font-weight="800" fill="#1A1A1A" text-anchor="middle">Sto</text></svg></div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="tag-row">
+          <span class="tag cat">Pracovné odevy</span>
+          <span class="tag kind">Fyzické</span>
+        </div>
+
+        <h1 class="product-title">Pracovné nohavice Sto Profi</h1>
+
+        <div class="price-block">
+          <span class="price-num">1 500</span>
+          <span class="price-unit">bodov</span>
+          <div class="price-meta">
+            Po objednaní vám zostane
+            <strong>3 320 bodov</strong>
+          </div>
+        </div>
+
+        <p class="product-desc">
+          Odolné pracovné monterky z technickej tkaniny Cordura 65/35 navrhnuté na celodenné profesionálne nosenie. Vystužené kolená s priestorom pre nákolenníky, viacero vreciek vrátane samostatných na meter a kladivo. Reflexné prvky a logo Sto na bočnej strane. Trieda zaťaženia: profesionálne celodenné nosenie.
+        </p>
+
+        <div class="size-block">
+          <div class="size-label">
+            <span>Veľkosť: <strong style="font-weight:700;">L</strong></span>
+            <a href="#">Veľkostná tabuľka →</a>
+          </div>
+          <div class="size-grid">
+            <button class="size-btn out">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn selected">L</button>
+            <button class="size-btn">XL</button>
+            <button class="size-btn">XXL</button>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="04-checkout.html" class="btn-primary-lg">Objednať za 1 500 bodov</a>
+          <button class="btn-icon" aria-label="Pridať do obľúbených">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+
+        <div class="info-blocks">
+          <div class="info-block">
+            <strong>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              Doručenie
+            </strong>
+            <p>5–7 pracovných dní po schválení. Doručujeme po celom Slovensku zdarma.</p>
+          </div>
+          <div class="info-block">
+            <strong>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              Adresa
+            </strong>
+            <p>Hlavná 142, 821 04 Bratislava (uložená adresa)</p>
+          </div>
+          <div class="info-block">
+            <strong>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Schválenie
+            </strong>
+            <p>Objednávka prejde manuálnym schválením do 1–3 pracovných dní.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <h2>Špecifikácia</h2>
+      <div class="specs">
+        <div class="spec-row"><div>Materiál</div><div>Cordura 65/35 (polyester/bavlna)</div></div>
+        <div class="spec-row"><div>Gramáž</div><div>270 g/m²</div></div>
+        <div class="spec-row"><div>Veľkosti</div><div>S, M, L, XL, XXL</div></div>
+        <div class="spec-row"><div>Pranie</div><div>Až do 60 °C</div></div>
+        <div class="spec-row"><div>Vrecká</div><div>2× predné, 2× zadné, 2× bočné cargo, 1× na meter, 1× na kladivo</div></div>
+        <div class="spec-row"><div>Trieda</div><div>Profesionálne celodenné nosenie</div></div>
+        <div class="spec-row"><div>Reflexné prvky</div><div>Áno (na lýtkach a vrecku)</div></div>
+        <div class="spec-row"><div>Krajina pôvodu</div><div>Nemecko</div></div>
+      </div>
+    </section>
+
+    <section class="similar">
+      <h2>Tiež by sa vám mohlo páčiť</h2>
+      <div class="similar-grid">
+        <a href="03-bonus-detail.html" class="similar-card">
+          <div class="similar-hero" style="background:linear-gradient(135deg,#ECECE9 0%,#D4D4D0 100%);">
+            <svg viewBox="0 0 200 200"><path d="M 30 130 Q 30 60 100 55 Q 170 60 170 130 Z" fill="#FFD700"/><rect x="22" y="125" width="156" height="14" rx="3" fill="#1A1A1A"/><text x="100" y="115" font-family="ui-sans-serif" font-size="14" font-weight="800" fill="#1A1A1A" text-anchor="middle">Sto</text></svg>
+          </div>
+          <div class="similar-body"><div class="similar-title">Ochranná prilba Sto</div><div class="similar-cost">800</div></div>
+        </a>
+        <a href="03-bonus-detail.html" class="similar-card">
+          <div class="similar-hero" style="background:linear-gradient(135deg,#E5F0E5 0%,#C5DCC5 100%);">
+            <svg viewBox="0 0 200 200"><rect x="40" y="80" width="120" height="40" fill="#FFE34A"/><rect x="40" y="80" width="120" height="6" fill="rgba(0,0,0,0.3)"/><rect x="40" y="114" width="120" height="6" fill="rgba(0,0,0,0.3)"/></svg>
+          </div>
+          <div class="similar-body"><div class="similar-title">Reflexná vesta Sto</div><div class="similar-cost">200</div></div>
+        </a>
+        <a href="03-bonus-detail.html" class="similar-card">
+          <div class="similar-hero" style="background:linear-gradient(135deg,#EAEAE5 0%,#CECEC8 100%);">
+            <svg viewBox="0 0 200 200"><rect x="40" y="70" width="120" height="60" rx="6" fill="#3A3A3A"/><rect x="50" y="80" width="100" height="40" fill="rgba(255,255,255,0.05)"/></svg>
+          </div>
+          <div class="similar-body"><div class="similar-title">Pracovné rukavice Sto Grip</div><div class="similar-cost">100</div></div>
+        </a>
+        <a href="03-bonus-detail.html" class="similar-card">
+          <div class="similar-hero" style="background:linear-gradient(135deg,#E8EFF5 0%,#C8D7E8 100%);">
+            <svg viewBox="0 0 200 200"><path d="M 60 30 L 140 30 L 142 130 L 110 132 L 100 60 L 90 132 L 58 130 Z" fill="#2A4055"/><path d="M 65 130 L 65 170 L 95 175 L 100 130" fill="#1A2D3F"/><path d="M 105 130 L 110 175 L 135 170 L 135 130" fill="#1A2D3F"/></svg>
+          </div>
+          <div class="similar-body"><div class="similar-title">Softshellová bunda Sto</div><div class="similar-cost">2 200</div></div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="mockup-note">Mockup — detail bonusu s výberom veľkosti a doplnkovými informáciami.</p>
+
+</body>
+</html>

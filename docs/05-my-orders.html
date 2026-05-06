@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sto Loyalty — Moje objednávky (mockup)</title>
+<style>
+  :root {
+    --color-brand: #FFD700; --color-brand-dark: #E5C200; --color-brand-mustard: #6B5500; --color-brand-tint: #FFF9DD;
+    --color-ink: #1A1A1A; --color-ink-muted: #5A5A5A; --color-line: #E5E5E5; --color-paper: #FFFFFF; --color-soft: #F7F7F5;
+    --color-success: #1F7A3A; --color-success-bg: #E6F4EA; --color-alert: #DC2626; --color-alert-bg: #FEE2E2;
+    --color-warn-bg: #FEEDD5; --color-warn-ink: #9A3412; --color-warn-line: #EA580C;
+    --color-info-bg: #E8EFF8; --color-info-ink: #1B4FA0; --color-digital: #1B4FA0;
+    --radius: 4px; --radius-lg: 8px;
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--color-ink); background: var(--color-soft); -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; min-height: 100vh; }
+
+  .header { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 1px solid var(--color-line); background: var(--color-paper); position: sticky; top: 0; z-index: 10; }
+  .header-left { display: flex; gap: 36px; align-items: center; }
+  .logo svg { width: 120px; height: auto; display: block; }
+  .nav { display: flex; gap: 32px; }
+  .nav a { color: var(--color-ink); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 0; border-bottom: 3px solid transparent; transition: border-color .15s; }
+  .nav a.active { border-bottom-color: var(--color-brand); }
+  .nav a:hover { border-bottom-color: var(--color-brand-dark); }
+  .account { display: flex; gap: 14px; align-items: center; }
+  .balance-pill { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; background: var(--color-brand); color: var(--color-ink); border-radius: 999px; font-weight: 700; font-size: 14px; }
+  .balance-pill .num { font-size: 16px; }
+  .balance-pill .lbl { opacity: 0.7; font-weight: 600; font-size: 12px; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-ink-muted); }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--color-soft); display: grid; place-items: center; font-weight: 600; font-size: 12px; }
+
+  .page { max-width: 1100px; margin: 0 auto; padding: 32px; }
+  .page-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .page-lede { color: var(--color-ink-muted); font-size: 15px; margin-bottom: 24px; }
+
+  /* FILTER CHIPS */
+  .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .chip { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-line); cursor: pointer; user-select: none; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; }
+  .chip:hover { border-color: var(--color-ink); }
+  .chip.active { background: var(--color-ink); color: white; border-color: var(--color-ink); }
+  .chip .count { display: inline-block; padding: 1px 7px; background: rgba(0,0,0,0.06); border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .chip.active .count { background: rgba(255,255,255,0.18); color: white; }
+
+  /* ORDERS LIST */
+  .orders { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; }
+  .order { display: grid; grid-template-columns: 80px 1fr auto auto; gap: 20px; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--color-line); }
+  .order:last-child { border-bottom: none; }
+  .order-thumb { aspect-ratio: 1; border-radius: var(--radius); display: grid; place-items: center; }
+  .order-thumb svg { width: 75%; height: 75%; }
+  .order-info h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.005em; }
+  .order-meta { font-size: 13px; color: var(--color-ink-muted); display: flex; gap: 12px; flex-wrap: wrap; }
+  .order-meta .sep { opacity: 0.5; }
+  .order-status-block { text-align: right; min-width: 140px; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+  .badge.pending { background: var(--color-warn-bg); color: var(--color-warn-ink); }
+  .badge.accepted { background: var(--color-success-bg); color: var(--color-success); }
+  .badge.declined { background: var(--color-alert-bg); color: var(--color-alert); }
+  .badge.on-hold { background: var(--color-info-bg); color: var(--color-info-ink); }
+  .order-cost { font-family: var(--font-display); font-weight: 800; font-size: 18px; margin-top: 4px; }
+  .order-cost::after { content: " b"; font-size: 12px; color: var(--color-ink-muted); font-weight: 600; }
+  .order-actions { display: flex; gap: 8px; }
+  .btn-action { padding: 9px 16px; border-radius: var(--radius); font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; text-decoration: none; transition: all .15s; }
+  .btn-action.primary { background: var(--color-brand); color: var(--color-ink); border: none; }
+  .btn-action.primary:hover { background: var(--color-brand-dark); }
+  .btn-action.secondary { background: transparent; color: var(--color-ink); border: 1px solid var(--color-line); }
+  .btn-action.secondary:hover { border-color: var(--color-ink); }
+
+  .order-note { grid-column: 2 / -1; margin-top: 8px; padding: 10px 12px; background: var(--color-soft); border-radius: var(--radius); font-size: 12.5px; color: var(--color-ink-muted); border-left: 3px solid var(--color-line); }
+  .order-note strong { color: var(--color-ink); }
+  .order-note.declined { background: var(--color-alert-bg); color: var(--color-alert); border-left-color: var(--color-alert); }
+  .order-note.declined strong { color: var(--color-alert); }
+  .order-note.on-hold { background: var(--color-info-bg); color: var(--color-info-ink); border-left-color: var(--color-info-ink); }
+  .order-note.on-hold strong { color: var(--color-info-ink); }
+
+  /* EMPTY MESSAGE */
+  .empty-cta { margin-top: 24px; text-align: center; padding: 32px; background: var(--color-paper); border: 1px dashed var(--color-line); border-radius: var(--radius-lg); }
+
+  .mockup-note { max-width: 1100px; margin: 0 auto 24px; padding: 0 32px; font-size: 12px; color: var(--color-ink-muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <a href="00-index.html" class="logo" aria-label="Sto Slovensko">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286.75 81">
+          <g><path d="M91.195,23.358c-1.713-2.76-4.129-5.029-7.017-6.583c-2.936-1.585-6.203-2.406-9.55-2.406H50.062c-0.051,0-0.104-0.023-0.138-0.06c-0.037-0.031-0.055-0.079-0.055-0.124V1.08H49.66c-2.487,0-4.873,0.963-6.631,2.69c-1.764,1.725-2.752,4.06-2.752,6.502v3.913c0,0.045-0.019,0.093-0.051,0.124c-0.039,0.036-0.09,0.06-0.14,0.06H12.547c-4.029,0-7.851,2.102-9.869,5.522c-1.007,1.707-1.512,3.62-1.512,5.528c0,1.91,0.505,3.819,1.512,5.53c2.019,3.42,5.742,5.525,9.771,5.525l12.968-0.003c0.759,0,1.461,0.401,1.826,1.051c0.177,0.302,0.263,0.646,0.263,0.991c0,0.373-0.101,0.744-0.305,1.075c-0.386,0.597-1.059,0.967-1.784,0.967H1.359l0.051,0.252c1.105,5.109,5.71,8.759,11.039,8.759h12.968c4.029,0,7.753-2.104,9.768-5.523c1.008-1.712,1.516-3.62,1.516-5.529c0-1.908-0.508-3.817-1.516-5.525c-2.014-3.42-5.738-5.525-9.768-5.525H12.449c-0.763,0-1.459-0.401-1.825-1.047c-0.182-0.313-0.268-0.651-0.268-0.996c0-0.369,0.104-0.744,0.31-1.07c0.382-0.606,1.055-0.971,1.779-0.971c0.023,0,0.056,0,0.09,0.004h27.549c0.05,0,0.102,0.019,0.132,0.055c0.044,0.035,0.059,0.079,0.059,0.131v17.78c0,3.395,1.91,6.516,4.962,8.111c1.381,0.721,2.906,1.082,4.421,1.082c1.822,0,3.643-0.52,5.214-1.546c0.11-0.074,0.185-0.197,0.185-0.336v-8.026l-0.336,0.256c-0.543,0.419-1.202,0.641-1.87,0.641c-0.439,0-0.881-0.095-1.294-0.288c-1.033-0.487-1.691-1.51-1.691-2.628V23.567c0-0.052,0.015-0.096,0.055-0.127c0.035-0.04,0.087-0.059,0.138-0.059H58c-1.676,2.716-2.559,5.816-2.559,8.992c0.007,3.177,0.898,6.281,2.579,8.997c1.713,2.756,4.132,5.024,7.021,6.575c2.937,1.586,6.233,2.404,9.588,2.404c3.347,0,6.621-0.826,9.557-2.41c2.89-1.557,5.306-3.828,7.013-6.586c1.68-2.719,2.571-5.796,2.571-8.975C93.769,29.201,92.875,26.073,91.195,23.358 M79.279,40.032c-1.437,0.778-3.019,1.18-4.651,1.18c-1.63,0-3.244-0.401-4.682-1.18c-1.397-0.757-2.574-1.865-3.408-3.224c-0.815-1.318-1.243-2.838-1.247-4.393c0.004-1.554,0.432-3.072,1.247-4.396c0.833-1.353,2.01-2.461,3.408-3.218c1.438-0.78,3.051-1.18,4.682-1.18c1.632,0,3.214,0.399,4.651,1.18c1.395,0.757,2.572,1.865,3.408,3.224c0.814,1.318,1.244,2.837,1.248,4.391c-0.003,1.555-0.433,3.074-1.248,4.396C81.851,38.167,80.674,39.275,79.279,40.032z"/><rect x="111.256" y="14.4" fill="#FFD700" width="173.374" height="35.219"/></g>
+        </svg>
+      </a>
+      <nav class="nav">
+        <a href="02-dashboard.html">Prehľad</a>
+        <a href="01-catalog.html">Katalóg</a>
+        <a href="05-my-orders.html" class="active">Moje objednávky</a>
+        <a href="#">História bodov</a>
+      </nav>
+    </div>
+    <div class="account">
+      <div class="balance-pill"><span class="num">4 820</span><span class="lbl">bodov</span></div>
+      <div class="user-chip"><div class="avatar">SU</div><span>Stavebná firma Ukážka</span></div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <h1 class="page-title">Moje objednávky</h1>
+    <p class="page-lede">Sledujte stav vašich objednaných bonusov.</p>
+
+    <div class="filter-chips">
+      <span class="chip active">Všetko <span class="count">8</span></span>
+      <span class="chip">Čaká <span class="count">1</span></span>
+      <span class="chip">Schválené <span class="count">5</span></span>
+      <span class="chip">Pozastavené <span class="count">1</span></span>
+      <span class="chip">Zamietnuté <span class="count">1</span></span>
+    </div>
+
+    <div class="orders">
+
+      <!-- PENDING -->
+      <article class="order">
+        <div class="order-thumb" style="background:linear-gradient(135deg,#F5EFE2 0%,#E8DFC2 100%);">
+          <svg viewBox="0 0 200 200">
+            <rect x="78" y="20" width="44" height="22" rx="3" fill="#1A1A1A"/>
+            <rect x="74" y="44" width="52" height="130" rx="6" fill="#C0C0C0"/>
+            <rect x="84" y="90" width="32" height="38" rx="2" fill="rgba(255,255,255,0.5)"/>
+            <text x="92" y="115" font-family="ui-sans-serif" font-size="14" font-weight="800" fill="#1A1A1A" letter-spacing="-0.04em">Sto</text>
+            <rect x="106" y="103" width="8" height="14" fill="#FFD700"/>
+          </svg>
+        </div>
+        <div class="order-info">
+          <h3>Termofľaša Sto 750 ml</h3>
+          <div class="order-meta">
+            <span>Objednané <strong>12. apr 2026</strong></span>
+            <span class="sep">·</span>
+            <span>Fyzické</span>
+            <span class="sep">·</span>
+            <span>Číslo: SL-2026-0042</span>
+          </div>
+        </div>
+        <div class="order-status-block">
+          <span class="badge pending">Čaká na schválenie</span>
+          <div class="order-cost">450</div>
+        </div>
+        <div class="order-actions">
+          <a href="#" class="btn-action secondary">Detail</a>
+        </div>
+      </article>
+
+      <!-- ACCEPTED DIGITAL — download CTA -->
+      <article class="order">
+        <div class="order-thumb" style="background:linear-gradient(135deg,#FFF8DC 0%,#FCE598 100%);">
+          <svg viewBox="0 0 200 200">
+            <rect x="30" y="50" width="140" height="90" rx="6" fill="white" stroke="#1A1A1A" stroke-width="2"/>
+            <rect x="30" y="50" width="140" height="20" rx="6" fill="#1A1A1A"/>
+            <circle cx="100" cy="105" r="22" fill="#FFD700" stroke="#1A1A1A" stroke-width="2"/>
+            <path d="M 95 95 L 95 115 L 112 105 Z" fill="#1A1A1A"/>
+          </svg>
+        </div>
+        <div class="order-info">
+          <h3>Online kurz: Aplikácia ETICS v chladnom počasí</h3>
+          <div class="order-meta">
+            <span>Schválené <strong>5. apr 2026</strong></span>
+            <span class="sep">·</span>
+            <span>Digitálne</span>
+            <span class="sep">·</span>
+            <span>Číslo: SL-2026-0038</span>
+          </div>
+        </div>
+        <div class="order-status-block">
+          <span class="badge accepted">Schválené</span>
+          <div class="order-cost">2 500</div>
+        </div>
+        <div class="order-actions">
+          <a href="#" class="btn-action primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Stiahnuť
+          </a>
+        </div>
+      </article>
+
+      <!-- ON HOLD -->
+      <article class="order">
+        <div class="order-thumb" style="background:linear-gradient(135deg,#EAF0F7 0%,#C8D7E8 100%);">
+          <svg viewBox="0 0 200 200">
+            <g stroke="#1B4FA0" stroke-width="2" fill="none" stroke-linejoin="round">
+              <path d="M 60 130 L 100 110 L 140 130 L 140 160 L 100 180 L 60 160 Z"/>
+              <path d="M 60 130 L 60 100 L 100 80 L 100 110"/>
+              <path d="M 100 80 L 140 100 L 140 130"/>
+              <line x1="100" y1="180" x2="100" y2="110"/>
+              <line x1="100" y1="80" x2="100" y2="50"/>
+            </g>
+          </svg>
+        </div>
+        <div class="order-info">
+          <h3>BIM knižnica pre Revit a ArchiCAD</h3>
+          <div class="order-meta">
+            <span>Objednané <strong>2. apr 2026</strong></span>
+            <span class="sep">·</span>
+            <span>Digitálne</span>
+            <span class="sep">·</span>
+            <span>Číslo: SL-2026-0035</span>
+          </div>
+        </div>
+        <div class="order-status-block">
+          <span class="badge on-hold">Pozastavené</span>
+          <div class="order-cost">3 000</div>
+        </div>
+        <div class="order-actions">
+          <a href="#" class="btn-action secondary">Detail</a>
+        </div>
+        <div class="order-note on-hold">
+          <strong>Poznámka administrátora:</strong> Pripravujeme aktualizovanú verziu knižnice s podporou Revit 2026. Objednávku spracujeme po vydaní v 1. mája 2026.
+        </div>
+      </article>
+
+      <!-- DECLINED -->
+      <article class="order">
+        <div class="order-thumb" style="background:linear-gradient(135deg,#E8EEF5 0%,#D4DEEB 100%);">
+          <svg viewBox="0 0 200 200">
+            <path d="M 60 30 L 140 30 L 145 175 L 110 178 L 100 70 L 90 178 L 55 175 Z" fill="#3D5775"/>
+            <rect x="60" y="30" width="80" height="14" fill="rgba(0,0,0,0.2)"/>
+            <rect x="92" y="35" width="16" height="6" fill="#FFD700" rx="1"/>
+          </svg>
+        </div>
+        <div class="order-info">
+          <h3>Pracovné nohavice Sto Profi (veľkosť M)</h3>
+          <div class="order-meta">
+            <span>Zamietnuté <strong>8. apr 2026</strong></span>
+            <span class="sep">·</span>
+            <span>Fyzické</span>
+            <span class="sep">·</span>
+            <span>Číslo: SL-2026-0031</span>
+          </div>
+        </div>
+        <div class="order-status-block">
+          <span class="badge declined">Zamietnuté</span>
+          <div class="order-cost">1 500</div>
+        </div>
+        <div class="order-actions">
+          <a href="01-catalog.html" class="btn-action secondary">Objednať znova</a>
+        </div>
+        <div class="order-note declined">
+          <strong>Dôvod zamietnutia:</strong> Veľkosť M je dlhodobo nedostupná u dodávateľa. Body 1 500 b boli vrátené na váš účet (s 12-mesačnou platnosťou). Skúste prosím inú veľkosť alebo iný produkt.
+        </div>
+      </article>
+
+      <!-- ACCEPTED PHYSICAL — delivered -->
+      <article class="order">
+        <div class="order-thumb" style="background:linear-gradient(135deg,#ECECE9 0%,#D4D4D0 100%);">
+          <svg viewBox="0 0 200 200">
+            <path d="M 30 130 Q 30 60 100 55 Q 170 60 170 130 Z" fill="#FFD700"/>
+            <rect x="22" y="125" width="156" height="14" rx="3" fill="#1A1A1A"/>
+            <text x="100" y="115" font-family="ui-sans-serif" font-size="14" font-weight="800" fill="#1A1A1A" text-anchor="middle">Sto</text>
+          </svg>
+        </div>
+        <div class="order-info">
+          <h3>Ochranná prilba Sto</h3>
+          <div class="order-meta">
+            <span>Doručené <strong>26. mar 2026</strong></span>
+            <span class="sep">·</span>
+            <span>Fyzické</span>
+            <span class="sep">·</span>
+            <span>Číslo: SL-2026-0024</span>
+          </div>
+        </div>
+        <div class="order-status-block">
+          <span class="badge accepted">Doručené</span>
+          <div class="order-cost">800</div>
+        </div>
+        <div class="order-actions">
+          <a href="#" class="btn-action secondary">Detail</a>
+        </div>
+      </article>
+
+      <!-- ACCEPTED DIGITAL -->
+      <article class="order">
+        <div class="order-thumb" style="background:linear-gradient(135deg,#FDF6D7 0%,#F5E69E 100%);">
+          <svg viewBox="0 0 200 200">
+            <rect x="50" y="40" width="100" height="130" rx="4" fill="white" stroke="#1A1A1A" stroke-width="2"/>
+            <rect x="60" y="55" width="80" height="3" fill="#1A1A1A"/>
+            <rect x="60" y="65" width="60" height="3" fill="#5A5A5A"/>
+            <rect x="60" y="75" width="70" height="3" fill="#5A5A5A"/>
+            <rect x="60" y="85" width="50" height="3" fill="#5A5A5A"/>
+            <rect x="60" y="100" width="80" height="3" fill="#5A5A5A"/>
+            <rect x="60" y="110" width="60" height="3" fill="#5A5A5A"/>
+            <rect x="120" y="135" width="20" height="20" fill="#FFD700"/>
+          </svg>
+        </div>
+        <div class="order-info">
+          <h3>Technická príručka StoTherm Classic</h3>
+          <div class="order-meta">
+            <span>Schválené <strong>28. mar 2026</strong></span>
+            <span class="sep">·</span>
+            <span>Digitálne</span>
+            <span class="sep">·</span>
+            <span>Číslo: SL-2026-0019</span>
+          </div>
+        </div>
+        <div class="order-status-block">
+          <span class="badge accepted">Schválené</span>
+          <div class="order-cost">200</div>
+        </div>
+        <div class="order-actions">
+          <a href="#" class="btn-action primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Stiahnuť
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-cta">
+      <p style="font-size: 14px; color: var(--color-ink-muted); margin-bottom: 12px;">Máte zostatok 4 820 bodov.</p>
+      <a href="01-catalog.html" class="btn-action primary" style="padding: 12px 24px;">Prezrieť katalóg bonusov</a>
+    </div>
+
+  </main>
+
+  <p class="mockup-note">Mockup — moje objednávky so všetkými stavmi (čaká, schválené, pozastavené, zamietnuté).</p>
+
+</body>
+</html>

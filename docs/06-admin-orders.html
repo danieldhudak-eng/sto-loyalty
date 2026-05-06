@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sto Loyalty Admin — Objednávky (mockup)</title>
+<style>
+  :root {
+    --color-brand: #FFD700; --color-brand-dark: #E5C200; --color-brand-mustard: #6B5500; --color-brand-tint: #FFF9DD;
+    --color-ink: #1A1A1A; --color-ink-muted: #5A5A5A; --color-line: #E5E5E5; --color-paper: #FFFFFF; --color-soft: #F7F7F5;
+    --color-success: #1F7A3A; --color-success-bg: #E6F4EA; --color-alert: #DC2626; --color-alert-bg: #FEE2E2;
+    --color-warn-bg: #FEEDD5; --color-warn-ink: #9A3412; --color-warn-line: #EA580C;
+    --color-info-bg: #E8EFF8; --color-info-ink: #1B4FA0;
+    --color-sidebar-bg: #1A1A1A; --color-sidebar-ink: rgba(255,255,255,0.7); --color-sidebar-active: #FFD700;
+    --radius: 4px; --radius-lg: 8px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--color-ink); background: var(--color-soft); -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; min-height: 100vh; }
+
+  /* APP LAYOUT */
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar { background: var(--color-sidebar-bg); color: var(--color-sidebar-ink); display: flex; flex-direction: column; padding: 20px 0; position: sticky; top: 0; height: 100vh; }
+  .sidebar-logo { padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .sidebar-logo svg { width: 110px; height: auto; }
+  /* Invert logo for dark sidebar — make black "Sto" white */
+  .sidebar-logo svg path[fill=""], .sidebar-logo svg g:first-child > path:first-child { fill: white; }
+  .sidebar-logo svg g:first-child > path:first-child { fill: white !important; }
+  .sidebar-role { padding: 16px 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: rgba(255,215,0,0.8); }
+  .sidebar-nav { display: flex; flex-direction: column; padding: 8px 0; flex: 1; }
+  .sidebar-nav a { padding: 10px 20px; color: var(--color-sidebar-ink); text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 12px; border-left: 3px solid transparent; transition: all .15s; }
+  .sidebar-nav a:hover { background: rgba(255,255,255,0.04); color: white; }
+  .sidebar-nav a.active { background: rgba(255,215,0,0.08); color: white; border-left-color: var(--color-sidebar-active); }
+  .sidebar-nav a svg { stroke: currentColor; flex-shrink: 0; }
+  .sidebar-nav a .count { margin-left: auto; padding: 2px 8px; background: rgba(255,255,255,0.1); border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .sidebar-nav a.active .count { background: var(--color-brand); color: var(--color-ink); }
+  .sidebar-nav-divider { padding: 16px 20px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: rgba(255,255,255,0.4); }
+  .sidebar-user { margin-top: auto; padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 10px; align-items: center; font-size: 13px; }
+  .sidebar-user-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--color-brand); color: var(--color-ink); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+  .sidebar-user strong { color: white; display: block; }
+  .sidebar-user span { color: rgba(255,255,255,0.5); font-size: 12px; }
+
+  /* MAIN */
+  .main { padding: 28px 36px; min-width: 0; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .page-title { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .page-actions { display: flex; gap: 8px; }
+  .btn { padding: 9px 16px; border-radius: var(--radius); font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; text-decoration: none; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn.primary { background: var(--color-brand); color: var(--color-ink); border: none; }
+  .btn.primary:hover { background: var(--color-brand-dark); }
+  .btn.secondary { background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-line); }
+  .btn.secondary:hover { border-color: var(--color-ink); }
+  .btn.ghost { background: transparent; color: var(--color-ink); border: 1px solid transparent; }
+  .btn.ghost:hover { background: var(--color-soft); }
+  .btn.success { background: var(--color-success); color: white; border: none; }
+  .btn.danger { background: var(--color-paper); color: var(--color-alert); border: 1px solid var(--color-alert-bg); }
+  .btn.danger:hover { background: var(--color-alert-bg); }
+
+  /* STAT TILES */
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .tile { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius); padding: 14px 16px; }
+  .tile-label { font-size: 11px; color: var(--color-ink-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; margin-bottom: 6px; }
+  .tile-value { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .tile-meta { font-size: 11px; color: var(--color-ink-muted); margin-top: 4px; }
+  .tile.urgent { background: var(--color-warn-bg); border-color: var(--color-warn-line); }
+  .tile.urgent .tile-label { color: var(--color-warn-ink); }
+  .tile.urgent .tile-meta { color: var(--color-warn-ink); }
+
+  /* FILTER BAR */
+  .filter-bar { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius); padding: 12px 16px; display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .search-input { flex: 1 1 280px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--color-line); border-radius: var(--radius); }
+  .search-input input { border: none; outline: none; flex: 1; font-size: 13px; font-family: inherit; background: transparent; }
+  .filter-select { padding: 8px 12px; border: 1px solid var(--color-line); border-radius: var(--radius); font-size: 13px; font-family: inherit; background: var(--color-paper); cursor: pointer; }
+
+  .status-tabs { display: flex; gap: 4px; padding: 4px; background: var(--color-soft); border-radius: var(--radius); }
+  .status-tab { padding: 6px 12px; border-radius: 3px; font-size: 13px; font-weight: 500; cursor: pointer; user-select: none; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; }
+  .status-tab:hover { background: rgba(0,0,0,0.04); }
+  .status-tab.active { background: var(--color-paper); box-shadow: var(--shadow-sm); }
+  .status-tab .count { display: inline-block; padding: 1px 6px; background: rgba(0,0,0,0.06); border-radius: 999px; font-size: 11px; font-weight: 700; }
+
+  /* TABLE */
+  .table-card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; }
+  .table-bulk { padding: 12px 16px; background: var(--color-info-bg); color: var(--color-info-ink); font-size: 13px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--color-line); display: none; }
+  .table-bulk.visible { display: flex; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--color-soft); border-bottom: 1px solid var(--color-line); }
+  th { padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-muted); }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--color-ink); }
+  th.sortable .arrow { display: inline-block; margin-left: 4px; opacity: 0.5; }
+  th.sorted .arrow { opacity: 1; color: var(--color-ink); }
+  tbody tr { border-bottom: 1px solid var(--color-line); transition: background .1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--color-soft); cursor: pointer; }
+  tbody tr.selected { background: var(--color-brand-tint); }
+  td { padding: 14px; font-size: 13.5px; vertical-align: middle; }
+  td.checkbox-cell { width: 36px; }
+  td.id-cell { font-family: var(--font-mono); font-size: 12px; color: var(--color-ink-muted); }
+  td.amount { font-family: var(--font-display); font-weight: 700; text-align: right; }
+  td.actions-cell { text-align: right; white-space: nowrap; }
+  td .customer-line strong { display: block; font-weight: 600; }
+  td .customer-line .meta { font-size: 11px; color: var(--color-ink-muted); font-family: var(--font-mono); }
+  td .bonus-line { display: flex; align-items: center; gap: 10px; }
+  td .bonus-thumb { width: 32px; height: 32px; border-radius: 4px; flex-shrink: 0; display: grid; place-items: center; }
+  td .bonus-thumb svg { width: 70%; height: 70%; }
+  td .bonus-line strong { display: block; font-weight: 600; }
+  td .bonus-line .meta { font-size: 11px; color: var(--color-ink-muted); }
+
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+  .badge.pending { background: var(--color-warn-bg); color: var(--color-warn-ink); }
+  .badge.accepted { background: var(--color-success-bg); color: var(--color-success); }
+  .badge.declined { background: var(--color-alert-bg); color: var(--color-alert); }
+  .badge.on-hold { background: var(--color-info-bg); color: var(--color-info-ink); }
+  .badge.kind { background: var(--color-soft); color: var(--color-ink); padding: 2px 7px; font-size: 10px; }
+
+  .row-actions { display: inline-flex; gap: 4px; }
+  .row-action { padding: 6px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--color-line); background: var(--color-paper); font-family: inherit; color: var(--color-ink); }
+  .row-action.approve { color: var(--color-success); border-color: var(--color-success-bg); }
+  .row-action.approve:hover { background: var(--color-success-bg); }
+  .row-action.decline { color: var(--color-alert); border-color: var(--color-alert-bg); }
+  .row-action.decline:hover { background: var(--color-alert-bg); }
+  .row-action.hold { color: var(--color-info-ink); border-color: var(--color-info-bg); }
+  .row-action.hold:hover { background: var(--color-info-bg); }
+  .row-menu { padding: 6px 8px; border-radius: 4px; cursor: pointer; border: 1px solid var(--color-line); background: var(--color-paper); }
+  .row-menu:hover { border-color: var(--color-ink); }
+
+  /* PAGINATION */
+  .pagination { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--color-ink-muted); border-top: 1px solid var(--color-line); }
+  .page-buttons { display: flex; gap: 4px; }
+  .page-btn { padding: 6px 10px; border: 1px solid var(--color-line); border-radius: 3px; background: var(--color-paper); font-family: inherit; font-size: 12px; cursor: pointer; }
+  .page-btn.current { background: var(--color-ink); color: white; border-color: var(--color-ink); }
+  .page-btn:hover:not(.current) { border-color: var(--color-ink); }
+
+  .mockup-note { padding: 8px 36px 24px; font-size: 12px; color: var(--color-ink-muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <a href="00-index.html" aria-label="Sto Slovensko Admin" style="text-decoration: none;">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286.75 81">
+          <g><path fill="white" d="M91.195,23.358c-1.713-2.76-4.129-5.029-7.017-6.583c-2.936-1.585-6.203-2.406-9.55-2.406H50.062c-0.051,0-0.104-0.023-0.138-0.06c-0.037-0.031-0.055-0.079-0.055-0.124V1.08H49.66c-2.487,0-4.873,0.963-6.631,2.69c-1.764,1.725-2.752,4.06-2.752,6.502v3.913c0,0.045-0.019,0.093-0.051,0.124c-0.039,0.036-0.09,0.06-0.14,0.06H12.547c-4.029,0-7.851,2.102-9.869,5.522c-1.007,1.707-1.512,3.62-1.512,5.528c0,1.91,0.505,3.819,1.512,5.53c2.019,3.42,5.742,5.525,9.771,5.525l12.968-0.003c0.759,0,1.461,0.401,1.826,1.051c0.177,0.302,0.263,0.646,0.263,0.991c0,0.373-0.101,0.744-0.305,1.075c-0.386,0.597-1.059,0.967-1.784,0.967H1.359l0.051,0.252c1.105,5.109,5.71,8.759,11.039,8.759h12.968c4.029,0,7.753-2.104,9.768-5.523c1.008-1.712,1.516-3.62,1.516-5.529c0-1.908-0.508-3.817-1.516-5.525c-2.014-3.42-5.738-5.525-9.768-5.525H12.449c-0.763,0-1.459-0.401-1.825-1.047c-0.182-0.313-0.268-0.651-0.268-0.996c0-0.369,0.104-0.744,0.31-1.07c0.382-0.606,1.055-0.971,1.779-0.971c0.023,0,0.056,0,0.09,0.004h27.549c0.05,0,0.102,0.019,0.132,0.055c0.044,0.035,0.059,0.079,0.059,0.131v17.78c0,3.395,1.91,6.516,4.962,8.111c1.381,0.721,2.906,1.082,4.421,1.082c1.822,0,3.643-0.52,5.214-1.546c0.11-0.074,0.185-0.197,0.185-0.336v-8.026l-0.336,0.256c-0.543,0.419-1.202,0.641-1.87,0.641c-0.439,0-0.881-0.095-1.294-0.288c-1.033-0.487-1.691-1.51-1.691-2.628V23.567c0-0.052,0.015-0.096,0.055-0.127c0.035-0.04,0.087-0.059,0.138-0.059H58c-1.676,2.716-2.559,5.816-2.559,8.992c0.007,3.177,0.898,6.281,2.579,8.997c1.713,2.756,4.132,5.024,7.021,6.575c2.937,1.586,6.233,2.404,9.588,2.404c3.347,0,6.621-0.826,9.557-2.41c2.89-1.557,5.306-3.828,7.013-6.586c1.68-2.719,2.571-5.796,2.571-8.975C93.769,29.201,92.875,26.073,91.195,23.358 M79.279,40.032c-1.437,0.778-3.019,1.18-4.651,1.18c-1.63,0-3.244-0.401-4.682-1.18c-1.397-0.757-2.574-1.865-3.408-3.224c-0.815-1.318-1.243-2.838-1.247-4.393c0.004-1.554,0.432-3.072,1.247-4.396c0.833-1.353,2.01-2.461,3.408-3.218c1.438-0.78,3.051-1.18,4.682-1.18c1.632,0,3.214,0.399,4.651,1.18c1.395,0.757,2.572,1.865,3.408,3.224c0.814,1.318,1.244,2.837,1.248,4.391c-0.003,1.555-0.433,3.074-1.248,4.396C81.851,38.167,80.674,39.275,79.279,40.032z"/><rect x="111.256" y="14.4" fill="#FFD700" width="173.374" height="35.219"/></g>
+        </svg>
+      </a>
+    </div>
+    <div class="sidebar-role">Administrácia</div>
+    <nav class="sidebar-nav">
+      <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg> Prehľad</a>
+      <a href="#" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H1l8-8 8 8h-8v8"></path></svg> Objednávky <span class="count">7</span></a>
+      <a href="07-admin-import.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg> Importy</a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Zákazníci</a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-7m7 5h-7m7 5h-7M4 7h.01M4 12h.01M4 17h.01"></path></svg> Bonusy</a>
+
+      <div class="sidebar-nav-divider">Nastavenia</div>
+
+      <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> Kurzy mien (ECB)</a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Audit log</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">AM</div>
+      <div>
+        <strong>Adam Marketér</strong>
+        <span>admin@sto.sk</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="page-head">
+      <h1 class="page-title">Objednávky</h1>
+      <div class="page-actions">
+        <button class="btn secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Exportovať CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- TILES -->
+    <div class="tiles">
+      <div class="tile urgent">
+        <div class="tile-label">Čaká na schválenie</div>
+        <div class="tile-value">7</div>
+        <div class="tile-meta">3 staršie ako 48 h</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Schválené tento týždeň</div>
+        <div class="tile-value">14</div>
+        <div class="tile-meta">42 720 b vyplatené</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Pozastavené</div>
+        <div class="tile-value">2</div>
+        <div class="tile-meta">Vyžadujú akciu</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Zamietnuté tento mesiac</div>
+        <div class="tile-value">3</div>
+        <div class="tile-meta">5 700 b vrátené</div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+      <div class="search-input">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A5A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input placeholder="Hľadať podľa zákazníka, SAP ID alebo čísla objednávky…" />
+      </div>
+      <div class="status-tabs">
+        <span class="status-tab">Všetko <span class="count">23</span></span>
+        <span class="status-tab active">Čaká <span class="count">7</span></span>
+        <span class="status-tab">Schválené <span class="count">14</span></span>
+        <span class="status-tab">Pozastavené <span class="count">2</span></span>
+        <span class="status-tab">Zamietnuté <span class="count">3</span></span>
+      </div>
+      <select class="filter-select">
+        <option>Posledných 30 dní</option>
+        <option>Tento mesiac</option>
+        <option>Tento týždeň</option>
+        <option>Vlastný rozsah…</option>
+      </select>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+
+      <table>
+        <thead>
+          <tr>
+            <th class="checkbox-cell"><input type="checkbox" /></th>
+            <th>Číslo</th>
+            <th>Zákazník</th>
+            <th>Bonus</th>
+            <th class="sortable sorted">Dátum <span class="arrow">↓</span></th>
+            <th>Stav</th>
+            <th style="text-align:right;">Body</th>
+            <th style="text-align:right;">Akcia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="checkbox-cell"><input type="checkbox" /></td>
+            <td class="id-cell">SL-2026-0042</td>
+            <td>
+              <div class="customer-line">
+                <strong>Stavebná firma Ukážka, s.r.o.</strong>
+                <span class="meta">SAP 99001 · Bratislava</span>
+              </div>
+            </td>
+            <td>
+              <div class="bonus-line">
+                <div class="bonus-thumb" style="background:linear-gradient(135deg,#F5EFE2 0%,#E8DFC2 100%);">
+                  <svg viewBox="0 0 200 200"><rect x="78" y="20" width="44" height="22" rx="3" fill="#1A1A1A"/><rect x="74" y="44" width="52" height="130" rx="6" fill="#C0C0C0"/><rect x="84" y="90" width="32" height="38" rx="2" fill="rgba(255,255,255,0.5)"/></svg>
+                </div>
+                <div>
+                  <strong>Termofľaša Sto 750 ml</strong>
+                  <span class="meta"><span class="badge kind">Fyzické</span> · Kancelária a darčeky</span>
+                </div>
+              </div>
+            </td>
+            <td>12. apr 2026<br><span style="font-size:11px;color:var(--color-ink-muted);">pred 2 dňami</span></td>
+            <td><span class="badge pending">Čaká</span></td>
+            <td class="amount">450</td>
+            <td class="actions-cell">
+              <div class="row-actions">
+                <button class="row-action approve">✓ Schváliť</button>
+                <button class="row-action decline">✕ Zamietnuť</button>
+                <button class="row-menu" aria-label="Viac akcií">⋯</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="checkbox-cell"><input type="checkbox" /></td>
+            <td class="id-cell">SL-2026-0041</td>
+            <td>
+              <div class="customer-line">
+                <strong>IZOMAT stavebniny, s.r.o.</strong>
+                <span class="meta">SAP 71322 · Trnava</span>
+              </div>
+            </td>
+            <td>
+              <div class="bonus-line">
+                <div class="bonus-thumb" style="background:linear-gradient(135deg,#ECECE9 0%,#D4D4D0 100%);">
+                  <svg viewBox="0 0 200 200"><path d="M 30 130 Q 30 60 100 55 Q 170 60 170 130 Z" fill="#FFD700"/><rect x="22" y="125" width="156" height="14" rx="3" fill="#1A1A1A"/></svg>
+                </div>
+                <div>
+                  <strong>Ochranná prilba Sto</strong>
+                  <span class="meta"><span class="badge kind">Fyzické</span> · Ochrana a OOPP</span>
+                </div>
+              </div>
+            </td>
+            <td>11. apr 2026<br><span style="font-size:11px;color:var(--color-warn-ink);font-weight:600;">3 dni starší</span></td>
+            <td><span class="badge pending">Čaká</span></td>
+            <td class="amount">800</td>
+            <td class="actions-cell">
+              <div class="row-actions">
+                <button class="row-action approve">✓ Schváliť</button>
+                <button class="row-action decline">✕ Zamietnuť</button>
+                <button class="row-menu">⋯</button>
+              </div>
+            </td>
+          </tr>
+          <tr class="selected">
+            <td class="checkbox-cell"><input type="checkbox" checked /></td>
+            <td class="id-cell">SL-2026-0040</td>
+            <td>
+              <div class="customer-line">
+                <strong>Maliarstvo Demo, s.r.o.</strong>
+                <span class="meta">SAP 99002 · Košice</span>
+              </div>
+            </td>
+            <td>
+              <div class="bonus-line">
+                <div class="bonus-thumb" style="background:linear-gradient(135deg,#FFF8DC 0%,#FCE598 100%);">
+                  <svg viewBox="0 0 200 200"><rect x="30" y="50" width="140" height="90" rx="6" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="30" y="50" width="140" height="20" rx="6" fill="#1A1A1A"/><circle cx="100" cy="105" r="22" fill="#FFD700" stroke="#1A1A1A" stroke-width="2"/></svg>
+                </div>
+                <div>
+                  <strong>Aplikácia ETICS v chladnom počasí</strong>
+                  <span class="meta"><span class="badge kind">Digitálne</span> · Vzdelávanie</span>
+                </div>
+              </div>
+            </td>
+            <td>11. apr 2026<br><span style="font-size:11px;color:var(--color-ink-muted);">pred 3 dňami</span></td>
+            <td><span class="badge pending">Čaká</span></td>
+            <td class="amount">2 500</td>
+            <td class="actions-cell">
+              <div class="row-actions">
+                <button class="row-action approve">✓ Schváliť</button>
+                <button class="row-action decline">✕ Zamietnuť</button>
+                <button class="row-menu">⋯</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="checkbox-cell"><input type="checkbox" /></td>
+            <td class="id-cell">SL-2026-0039</td>
+            <td>
+              <div class="customer-line">
+                <strong>Konštrukt Plus, s.r.o.</strong>
+                <span class="meta">SAP 71450 · Žilina</span>
+              </div>
+            </td>
+            <td>
+              <div class="bonus-line">
+                <div class="bonus-thumb" style="background:linear-gradient(135deg,#E8EEF5 0%,#D4DEEB 100%);">
+                  <svg viewBox="0 0 200 200"><path d="M 60 30 L 140 30 L 145 175 L 110 178 L 100 70 L 90 178 L 55 175 Z" fill="#3D5775"/></svg>
+                </div>
+                <div>
+                  <strong>Pracovné nohavice Sto Profi (XL)</strong>
+                  <span class="meta"><span class="badge kind">Fyzické</span> · Pracovné odevy</span>
+                </div>
+              </div>
+            </td>
+            <td>10. apr 2026<br><span style="font-size:11px;color:var(--color-warn-ink);font-weight:600;">4 dni starší</span></td>
+            <td><span class="badge pending">Čaká</span></td>
+            <td class="amount">1 500</td>
+            <td class="actions-cell">
+              <div class="row-actions">
+                <button class="row-action approve">✓ Schváliť</button>
+                <button class="row-action decline">✕ Zamietnuť</button>
+                <button class="row-menu">⋯</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="checkbox-cell"><input type="checkbox" /></td>
+            <td class="id-cell">SL-2026-0038</td>
+            <td>
+              <div class="customer-line">
+                <strong>Stavebniny Krajčík</strong>
+                <span class="meta">SAP 71089 · Prešov</span>
+              </div>
+            </td>
+            <td>
+              <div class="bonus-line">
+                <div class="bonus-thumb" style="background:linear-gradient(135deg,#F1F1EE 0%,#DEDEDA 100%);">
+                  <svg viewBox="0 0 200 200"><rect x="55" y="40" width="90" height="120" rx="6" fill="#5A5A5A"/></svg>
+                </div>
+                <div>
+                  <strong>Multifunkčný nôž Leatherman</strong>
+                  <span class="meta"><span class="badge kind">Fyzické</span> · Náradie</span>
+                </div>
+              </div>
+            </td>
+            <td>10. apr 2026<br><span style="font-size:11px;color:var(--color-ink-muted);">pred 4 dňami</span></td>
+            <td><span class="badge pending">Čaká</span></td>
+            <td class="amount">3 500</td>
+            <td class="actions-cell">
+              <div class="row-actions">
+                <button class="row-action approve">✓ Schváliť</button>
+                <button class="row-action decline">✕ Zamietnuť</button>
+                <button class="row-menu">⋯</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="checkbox-cell"><input type="checkbox" /></td>
+            <td class="id-cell">SL-2026-0037</td>
+            <td>
+              <div class="customer-line">
+                <strong>Stavebné práce Petráš</strong>
+                <span class="meta">SAP 71203 · Banská Bystrica</span>
+              </div>
+            </td>
+            <td>
+              <div class="bonus-line">
+                <div class="bonus-thumb" style="background:linear-gradient(135deg,#EAF0F7 0%,#C8D7E8 100%);">
+                  <svg viewBox="0 0 200 200"><g stroke="#1B4FA0" stroke-width="3" fill="rgba(27,79,160,0.1)" stroke-linejoin="round"><path d="M 60 130 L 100 110 L 140 130 L 140 160 L 100 180 L 60 160 Z"/></g></svg>
+                </div>
+                <div>
+                  <strong>BIM knižnica Revit/ArchiCAD</strong>
+                  <span class="meta"><span class="badge kind">Digitálne</span> · Nástroje a šablóny</span>
+                </div>
+              </div>
+            </td>
+            <td>9. apr 2026<br><span style="font-size:11px;color:var(--color-ink-muted);">pred 5 dňami</span></td>
+            <td><span class="badge pending">Čaká</span></td>
+            <td class="amount">3 000</td>
+            <td class="actions-cell">
+              <div class="row-actions">
+                <button class="row-action approve">✓ Schváliť</button>
+                <button class="row-action decline">✕ Zamietnuť</button>
+                <button class="row-menu">⋯</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="checkbox-cell"><input type="checkbox" /></td>
+            <td class="id-cell">SL-2026-0036</td>
+            <td>
+              <div class="customer-line">
+                <strong>Maliarska firma Horváth</strong>
+                <span class="meta">SAP 71511 · Nitra</span>
+              </div>
+            </td>
+            <td>
+              <div class="bonus-line">
+                <div class="bonus-thumb" style="background:linear-gradient(135deg,#EAEAE5 0%,#CECEC8 100%);">
+                  <svg viewBox="0 0 200 200"><rect x="40" y="70" width="120" height="60" rx="6" fill="#3A3A3A"/></svg>
+                </div>
+                <div>
+                  <strong>Pracovné rukavice Sto Grip (10)</strong>
+                  <span class="meta"><span class="badge kind">Fyzické</span> · Ochrana a OOPP</span>
+                </div>
+              </div>
+            </td>
+            <td>9. apr 2026<br><span style="font-size:11px;color:var(--color-ink-muted);">pred 5 dňami</span></td>
+            <td><span class="badge pending">Čaká</span></td>
+            <td class="amount">100</td>
+            <td class="actions-cell">
+              <div class="row-actions">
+                <button class="row-action approve">✓ Schváliť</button>
+                <button class="row-action decline">✕ Zamietnuť</button>
+                <button class="row-menu">⋯</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination">
+        <span>Zobrazených 7 z 23 objednávok</span>
+        <div class="page-buttons">
+          <button class="page-btn">‹</button>
+          <button class="page-btn current">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">4</button>
+          <button class="page-btn">›</button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<p class="mockup-note">Mockup — admin queue objednávok s rýchlymi akciami (schváliť/zamietnuť/pozastaviť).</p>
+
+</body>
+</html>

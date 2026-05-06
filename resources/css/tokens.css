@@ -1,0 +1,47 @@
+:root {
+  /* Brand — extracted from Sto logo and mockups */
+  --color-brand:          #FFD700;
+  --color-brand-dark:     #E5C200;
+  --color-brand-mustard:  #6B5500;
+  --color-brand-tint:     #FFF9DD;
+
+  /* Neutrals */
+  --color-ink:            #1A1A1A;
+  --color-ink-muted:      #5A5A5A;
+  --color-line:           #E5E5E5;
+  --color-paper:          #FFFFFF;
+  --color-soft:           #F7F7F5;
+
+  /* Semantic */
+  --color-success:        #1F7A3A;
+  --color-success-bg:     #E6F4EA;
+  --color-alert:          #DC2626;
+  --color-alert-bg:       #FEE2E2;
+
+  /* Expiry callout — peach/burnt-orange, NOT brand yellow */
+  --color-warn-bg:        #FEEDD5;
+  --color-warn-ink:       #9A3412;
+  --color-warn-line:      #EA580C;
+
+  /* Digital product indicator */
+  --color-digital:        #1B4FA0;
+  --color-info-bg:        #E8EFF8;
+  --color-info-ink:       #1B4FA0;
+
+  /* Admin sidebar — dark, distinct from customer chrome */
+  --color-sidebar-bg:     #1A1A1A;
+
+  /* Typography */
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body:    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Shape */
+  --radius:     4px;
+  --radius-lg:  8px;
+
+  /* Shadow */
+  --shadow-sm:  0 1px 2px 0 rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 12px 0 rgba(0,0,0,0.08);
+  --shadow-lg:  0 8px 24px 0 rgba(0,0,0,0.12);
+}
